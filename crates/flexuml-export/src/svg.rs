@@ -5,6 +5,7 @@
 //! follow the same orthogonal routing (including user waypoints).
 
 use std::fmt::Write as _;
+use std::sync::LazyLock;
 
 use flexuml_application::ExportOptions;
 
@@ -14,6 +15,11 @@ use flexuml_domain::{
     find_relationship, relationship_points, Diagram, DiagramKind, Element, LineWeight, Point,
     Relationship,
 };
+
+static CLOUD_ICONS: LazyLock<Vec<serde_json::Value>> = LazyLock::new(|| {
+    serde_json::from_str(include_str!("../../flexuml-desktop/ui/assets/cloud-icons.json"))
+        .expect("bundled cloud icon catalog must be valid JSON")
+});
 
 const PAD: f64 = 40.0;
 const BG: &str = "#f8fafc";
@@ -776,6 +782,33 @@ fn render_element(out: &mut String, el: &Element) {
                 15.8,
             );
         }
+        "cloud_service" => {
+            let size = 34.0_f64.min(w * 0.6).min(h * 0.42);
+            let cx = x + w / 2.0;
+            let icon_id = el.props.get("icon").map_or("service", String::as_str);
+            let icon = CLOUD_ICONS.iter().find(|item| item["id"] == icon_id)
+                .unwrap_or(&CLOUD_ICONS[0]);
+            let _ = write!(
+                out,
+                r#"<rect x="{}" y="{}" width="{}" height="{}" rx="8" fill="{SURFACE}" stroke="{stroke_color}" stroke-width="1.5"/><svg x="{}" y="{}" width="{}" height="{}" viewBox="0 0 24 24"><path d="{}" fill="none" stroke="{}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>"#,
+                num(x), num(y), num(w), num(h), num(cx - size / 2.0), num(y + 8.0),
+                num(size), num(size), esc(icon["path"].as_str().unwrap_or_default()),
+                esc(icon["color"].as_str().unwrap_or_default()),
+            );
+            let lines = flexuml_domain::text::wrap_lines(&el.name, (w - 16.0).max(12.0), 13.0, 3);
+            text_lines(out, &lines, cx, y + size + 27.0, 13.0, 600, "middle", INK, 16.9);
+        }
+        "cloud_label" if el.props.get("shape").is_some_and(|shape| shape == "dot") => {
+            let _ = write!(
+                out,
+                r#"<ellipse cx="{}" cy="{}" rx="{}" ry="{}" fill="{stroke_color}"/>"#,
+                num(x + w / 2.0), num(y + h / 2.0), num(w / 2.0), num(h / 2.0),
+            );
+        }
+        "cloud_label" => {
+            let lines = flexuml_domain::text::wrap_lines(&el.name, (w - 12.0).max(12.0), 14.0, 4);
+            text_lines(out, &lines, x + w / 2.0, y + 16.0, 14.0, 600, "middle", INK, 18.2);
+        }
         "graph_node" => {
             let shape = el.props.get("shape").map(String::as_str).unwrap_or("box");
             let fill = safe_color(&el.color, ACCENT);
@@ -1421,6 +1454,11 @@ fn render_relationship(
             | "c4_uses"
             | "c4_contains"
     );
+    let dash = if diagram.kind == DiagramKind::CloudArchitecture {
+        rel.props.get("style").map_or(dash, |style| style == "dashed")
+    } else {
+        dash
+    };
     let dash_attr = if dash {
         " stroke-dasharray=\"7 5\""
     } else {
@@ -2005,6 +2043,23 @@ mod tests {
     fn sequence_message_guard_is_shown() {
         let svg = export(&flexuml_samples::sample_diagram(DiagramKind::Sequence));
         assert!(svg.contains("[amount &gt; 0]"));
+    }
+
+    #[test]
+    fn cloud_architecture_svg_and_png_render_bundled_artwork() {
+        let mut diagram = flexuml_samples::sample_diagram(DiagramKind::CloudArchitecture);
+        diagram.element_mut("consumer").unwrap().props.insert("icon".into(), "unavailable".into());
+        let svg = export(&diagram);
+        for id in ["aws-sqs", "service"] {
+            let item = CLOUD_ICONS.iter().find(|item| item["id"] == id).unwrap();
+            assert!(svg.contains(item["path"].as_str().unwrap()));
+        }
+        assert!(svg.contains("Order queue"));
+        assert!(svg.contains("Order consumer"));
+        assert!(svg.contains("Order events"));
+        assert!(svg.contains("stroke-dasharray=\"7 5\""));
+        let png = render_png(&diagram, 1.0, &ExportOptions::default()).unwrap();
+        assert!(png.starts_with(b"\x89PNG\r\n\x1a\n"));
     }
 
     #[test]

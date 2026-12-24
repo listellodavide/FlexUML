@@ -85,6 +85,7 @@ pub fn run() {
             commands::open_document,
             commands::import_mermaid,
             commands::import_mermaid_file,
+            commands::import_drawio_file,
             commands::save_document,
             commands::export_diagram,
             commands::export_diagram_bytes,

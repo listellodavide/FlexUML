@@ -1,4 +1,4 @@
-//! Mermaid exporter covering all 21 diagram kinds (native syntax where
+//! Mermaid exporter covering all 22 diagram kinds (native syntax where
 //! Mermaid has it, faithful flowchart approximations where it does not).
 
 use std::collections::{BTreeMap, BTreeSet};

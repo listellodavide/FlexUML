@@ -736,6 +736,26 @@ mod tests {
     }
 
     #[test]
+    fn cloud_architecture_round_trips() {
+        let diagram = Diagram::new(DiagramKind::CloudArchitecture, "Order events")
+            .with_elements([
+                Element::new("region", "graph_group", "Frankfurt", 0.0, 0.0, 600.0, 300.0),
+                Element::with_catalog_size("queue", "cloud_service", "Queue", 40.0, 80.0)
+                    .with_parent("region")
+                    .with_prop("icon", "aws-sqs"),
+                Element::with_catalog_size("worker", "cloud_service", "Worker", 380.0, 80.0)
+                    .with_parent("region"),
+            ])
+            .with_relationships([Relationship::new("events", "graph_edge", "queue", "worker")
+                .with_label("Order events")
+                .with_prop("style", "dashed")
+                .with_waypoints([Point::new(280.0, 130.0), Point::new(280.0, 160.0)])]);
+        diagram.validate().unwrap();
+        let encoded = FlexMarkdownCodec.encode_diagram(&diagram).unwrap();
+        assert_eq!(FlexMarkdownCodec.decode_diagram(&encoded).unwrap(), diagram);
+    }
+
+    #[test]
     fn encode_produces_markdown_document() {
         let markdown = FlexMarkdownCodec.encode_diagram(&sample_diagram()).unwrap();
         assert!(markdown.starts_with("---\nflexuml: 1\ntype: class\ntitle:"));

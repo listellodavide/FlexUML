@@ -1900,6 +1900,64 @@
     },
     {
       "defaultRelationship": "graph_edge",
+      "description": "Cloud service icons, nested infrastructure boundaries and flows.",
+      "elements": [
+        {
+          "backLayer": false,
+          "compartments": false,
+          "defaultName": "",
+          "hasText": false,
+          "height": 100.0,
+          "id": "cloud_service",
+          "label": "Service card",
+          "width": 180.0
+        },
+        {
+          "backLayer": true,
+          "compartments": false,
+          "defaultName": "Group",
+          "hasText": false,
+          "height": 300.0,
+          "id": "graph_group",
+          "label": "Group / cluster",
+          "width": 400.0
+        },
+        {
+          "backLayer": false,
+          "compartments": false,
+          "defaultName": "",
+          "hasText": false,
+          "height": 40.0,
+          "id": "cloud_label",
+          "label": "Text label",
+          "width": 160.0
+        }
+      ],
+      "id": "cloud-architecture",
+      "label": "Cloud Architecture",
+      "relationships": [
+        {
+          "allowSelf": true,
+          "defaultLabel": "",
+          "id": "graph_edge",
+          "label": "Directed edge"
+        },
+        {
+          "allowSelf": true,
+          "defaultLabel": "",
+          "id": "graph_link",
+          "label": "Undirected edge"
+        },
+        {
+          "allowSelf": true,
+          "defaultLabel": "",
+          "id": "dependency",
+          "label": "Dependency"
+        }
+      ]
+    },
+    {
+      "defaultRelationship": "graph_edge",
       "description": "Customizable nodes, groups and relationships with configurable shapes and styles.",
       "elements": [
         {
@@ -1957,7 +2015,7 @@
       ]
     }
   ],
-  "elementCount": 72,
+  "elementCount": 74,
   "format": 1,
   "palettes": [
     {

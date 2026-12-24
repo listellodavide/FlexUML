@@ -2,17 +2,17 @@
 
 **Desktop UML 2.5 sketches, saved as Markdown.**
 
-FlexUML is a cross-platform desktop application (Linux, Windows, macOS) for drawing **21 diagram types** on a modern drag-and-drop canvas: the **14 UML 2.5 diagrams**, the **C4 model** (Context, Container, Component, Code), **DAG** pipelines, **data flow diagrams** (DFD) and **generic graphs**. Every diagram lives in a readable `.md` file that you can edit by hand, or let an AI agent edit through the embedded MCP server: the Markdown source and the canvas stay in **two-way sync**.
+FlexUML is a cross-platform desktop application (Linux, Windows, macOS) for drawing **22 diagram types** on a modern drag-and-drop canvas: the **14 UML 2.5 diagrams**, the **C4 model** (Context, Container, Component, Code), **DAG** pipelines, **data flow diagrams** (DFD), **generic graphs**, and **Cloud Architecture**. Every diagram lives in a readable `.md` file that you can edit by hand, or let an AI agent edit through the embedded MCP server: the Markdown source and the canvas stay in **two-way sync**.
 
 ![FlexUML editor](docs/assets/editor-dark.png)
 
 ## Features
 
-- **21 diagram types**:
+- **22 diagram types**:
   - **14 UML 2.5 diagrams**: class, object, component, composite structure, package, deployment, profile, use case, activity, state machine, sequence, communication, interaction overview, and timing;
   - **C4 model**: context, container, component, and code;
-  - **DAG / pipeline**, **data flow diagram** (DFD), and **generic graph**.
-- **Complete catalog**: 72 elements and 38 relationships, with shapes, defaults, palette entries, and validation generated from a single source of truth in the domain.
+  - **DAG / pipeline**, **data flow diagram** (DFD), **generic graph**, and **Cloud Architecture**.
+- **Complete catalog**: 74 elements and 38 relationships, with shapes, defaults, palette entries, and validation generated from a single source of truth in the domain.
 - **Interactive canvas**: drag from the palette or onto the canvas, move and resize elements, connect via ports or click-click, pan and zoom, fit to view, contextual inspector, undo/redo, duplicate, and delete.
 - **Editable routes**: relationships can be re-routed by hand. Drag the small handle at a segment midpoint to add a bend, drag a bend to move it, and double-click a bend to remove it. **Reset route** returns the connector to automatic routing.
 - **Layout guardrails**: nodes keep at least 24 units from each other, relationships are routed automatically around unrelated nodes and away from other relationships, keep 24 units from unrelated nodes and 16 units from other relationships, and may cross each other (crossings are reported as warnings). Containers, background layers, children, and ports are exempt. New elements are placed in a free spot, and an **auto-layout** arranges the diagram left-to-right or top-to-bottom. Hold `Alt` while dragging to bypass the guardrails.
@@ -28,6 +28,8 @@ FlexUML is a cross-platform desktop application (Linux, Windows, macOS) for draw
 - **Mermaid import**: migrate existing flowchart, sequence, class, state and C4 Mermaid diagrams (from `.mmd` files, Markdown blocks, the desktop app, or the `import_mermaid` MCP tool). See [docs/mermaid-import.md](docs/mermaid-import.md).
 - **Light and dark themes**, a welcome screen with thumbnails and recent documents, built-in complete examples, and English UI and error messages.
 - **Hexagonal architecture**: a pure domain with no dependencies, driving and driven ports, and a composition root per executable; the same use cases drive the Tauri GUI, the MCP server, and the CLI.
+
+See [Cloud Architecture](docs/cloud-architecture.md) for the architecture icon palette and editable draw.io import.
 
 ## Requirements
 
@@ -50,7 +52,7 @@ cargo run -p flexuml-desktop
 cargo build --release -p flexuml-desktop
 ```
 
-The app opens on the welcome screen: pick one of the 21 diagram types to start from scratch or open an existing `.md` file. Every card also includes a complete example that you can customize and save.
+The app opens on the welcome screen: pick one of the 22 diagram types to start from scratch or open an existing `.md` file. Every card also includes a complete example that you can customize and save.
 
 ![Welcome screen with the diagram types](docs/assets/welcome.png)
 
@@ -287,13 +289,13 @@ crates/
   flexuml-markdown/     FlexUML Markdown codec (two-way)
   flexuml-storage/      filesystem store
   flexuml-export/       Mermaid, PlantUML, SVG and PNG exporters
-  flexuml-samples/      21 example diagrams
+  flexuml-samples/      22 example diagrams
   flexuml-cli/          CLI
   flexuml-desktop/      Tauri app (Rust backend, embedded MCP server in src/mcp/, static ui/)
 docs/
   architecture.md       hexagonal architecture and extension guide
   markdown-format.md    FlexUML Markdown specification
-  uml-support.md        elements, relationships, and exports for the 21 diagrams
+  uml-support.md        elements, relationships, and exports for the 22 diagrams
   mcp.md                embedded MCP server: endpoint, settings, tools, resources
 examples/               21 sample Markdown files
 snap/                   snapcraft.yaml and desktop entry for the Snap package
@@ -308,7 +310,7 @@ cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
 ```
 
-Tests cover the domain (including layout guardrails and auto-layout), the application service (with in-memory fakes), the Markdown codec (round-trip, CRLF/BOM, hand-written files, errors), the exporters (all 21 diagram types, including SVG and PNG), storage, the MCP server (authentication and tools over HTTP), and the built-in examples.
+Tests cover the domain (including layout guardrails and auto-layout), the application service (with in-memory fakes), the Markdown codec (round-trip, CRLF/BOM, hand-written files, errors), the exporters (all 22 diagram types, including SVG and PNG), storage, the MCP server (authentication and tools over HTTP), and the built-in examples.
 
 CI runs the clippy, test, and release build steps on every push to `main` and on every pull request. It does not run `cargo fmt`, so run the format check locally. The release and Snap workflows run on tags matching `v*`.
 

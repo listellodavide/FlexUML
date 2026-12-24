@@ -9,6 +9,7 @@
 mod c4;
 mod class;
 mod common;
+pub mod drawio;
 mod flowchart;
 mod packing;
 mod sequence;

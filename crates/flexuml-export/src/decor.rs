@@ -44,7 +44,7 @@ pub fn frame_abbreviation(kind: DiagramKind) -> &'static str {
         | DiagramKind::C4Code => "c4",
         DiagramKind::Dag => "dag",
         DiagramKind::Dfd => "dfd",
-        DiagramKind::Graph => "graph",
+        DiagramKind::Graph | DiagramKind::CloudArchitecture => "graph",
     }
 }
 

@@ -171,10 +171,10 @@ open in the editor live through the frontend bridge.
   placement, catalog sizes and automatic arrow routing.
 
 ## Diagram kinds
-The catalog supports 21 diagram kinds: 14 UML 2.5 diagrams (class, object,
+The catalog supports 22 diagram kinds: 14 UML 2.5 diagrams (class, object,
 component, composite, package, deployment, profile, usecase, activity, state,
 sequence, communication, interaction-overview, timing) plus C4 (C4Context,
-C4Container, C4Component, C4Code), DAG, DFD and Generic Graph. Use
+C4Container, C4Component, C4Code), DAG, DFD, Generic Graph and Cloud Architecture. Use
 `get_catalog` for allowed element and relationship kinds per diagram, and read
 `flexuml://uml-support` for a compact reference.
 
@@ -294,7 +294,7 @@ relationships:
 ```
 
 ## Notes
-- Front matter keys: `flexuml` (must be `1`), `type` (one of the 21 diagram
+- Front matter keys: `flexuml` (must be `1`), `type` (one of the 22 diagram
   kinds), `title`.
 - The body heading and paragraphs are the diagram description.
 - `elements` and `relationships` are YAML lists. Optional fields are omitted
@@ -1853,7 +1853,7 @@ impl FlexUmlServer {
 #[tool_router]
 impl FlexUmlServer {
     #[tool(
-        description = "Return the FlexUML catalog: 21 diagram kinds with allowed element and relationship kinds",
+        description = "Return the FlexUML catalog: 22 diagram kinds with allowed element and relationship kinds",
         annotations(read_only_hint = true, open_world_hint = false)
     )]
     async fn get_catalog(&self) -> CallToolResult {
@@ -2818,7 +2818,7 @@ impl FlexUmlServer {
                 .with_mime_type("text/markdown"),
             Resource::new("flexuml://uml-support", "uml-support")
                 .with_title("Supported diagram kinds")
-                .with_description("All 21 diagram kinds with allowed elements and relationships.")
+                .with_description("All 22 diagram kinds with allowed elements and relationships.")
                 .with_mime_type("text/markdown"),
             Resource::new("flexuml://document", "document")
                 .with_title("Current document")
@@ -2841,7 +2841,7 @@ impl FlexUmlServer {
 
     fn support_markdown(&self) -> String {
         let mut out = String::from("# FlexUML supported diagram kinds\n\n");
-        out.push_str("FlexUML supports 21 diagram kinds: 14 UML 2.5 diagrams plus C4, DAG, DFD and Generic Graph.\n\n");
+        out.push_str("FlexUML supports 22 diagram kinds: 14 UML 2.5 diagrams plus C4, DAG, DFD, Generic Graph and Cloud Architecture.\n\n");
         for spec in DIAGRAM_SPECS {
             out.push_str(&format!(
                 "## {} (`{}`)\n\n{}\n\n- Default relationship: `{}`\n- Elements: {}\n- Relationships: {}\n\n",
@@ -2914,7 +2914,7 @@ impl ServerHandler for FlexUmlServer {
         Ok(ListResourceTemplatesResult::with_all_items(vec![
             ResourceTemplate::new("flexuml://examples/{kind}", "example")
                 .with_title("FlexUML example by kind")
-                .with_description("Complete example diagram for one of the 21 diagram kinds.")
+                .with_description("Complete example diagram for one of the 22 diagram kinds.")
                 .with_mime_type("text/markdown"),
         ]))
     }

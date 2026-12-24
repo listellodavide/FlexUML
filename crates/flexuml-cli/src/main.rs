@@ -66,12 +66,12 @@ fn usage() -> String {
         "                                               Assign palette colours to top-level containers (dry run without --apply)",
         "  flexuml export <file.md> --format <mermaid|plantuml|svg|png> [-o <file>]",
         "                      [--no-frame] [--no-title] [--no-title-block]   SVG/PNG decorations",
-        "  flexuml examples <directory> [--force]       Create the 21 example diagrams",
+        "  flexuml examples <directory> [--force]       Create the 22 example diagrams",
         "  flexuml check-all [dir] [--strict] [--format text|json|github] [--fix] [--include-crossings]",
         "                                               Check every FlexUML document under dir",
         "                                               (--format github: Actions annotations; --fix: re-route)",
-        "  flexuml import <file.(mmd|md)> [-o <file> | --out-dir <dir>] [--force] [--direction <lr|tb>]",
-        "                                              Import Mermaid (or Markdown Mermaid blocks)",
+        "  flexuml import <file.(mmd|md|drawio|png)> [-o <file> | --out-dir <dir>] [--force] [--direction <lr|tb>]",
+        "                                              Import Mermaid, Markdown Mermaid blocks, or editable draw.io diagrams",
         "  flexuml import <file.md|dir> --in-place [--diagrams-dir <dir>] [--dry-run] [--force]",
         "                                              Replace Mermaid blocks by FlexUML diagrams (SVG + link)",
         "",
@@ -644,7 +644,7 @@ fn cmd_examples(args: &[String]) -> Result<(), String> {
             .map_err(|error| error.to_string())?;
         println!("  {location}");
     }
-    println!("Created 21 examples in {dir}");
+    println!("Created 22 examples in {dir}");
     Ok(())
 }
 
@@ -655,9 +655,8 @@ fn cmd_import(args: &[String]) -> Result<(), String> {
     let input = positional(args, &["-o", "--out", "--out-dir", "--direction"])
         .first()
         .cloned()
-        .ok_or_else(|| "specify the Mermaid file (.mmd) or Markdown file (.md)".to_owned())?;
-    let format = ImportFormat::from_path(&input)
-        .ok_or_else(|| format!("`{input}` must have a .mmd or .md extension"))?;
+        .ok_or_else(|| "specify a Mermaid, Markdown, draw.io or editable PNG file".to_owned())?;
+
     let force = args.iter().any(|arg| arg == "--force");
     let direction = match take_option(args, "--direction").map(|value| value.to_ascii_lowercase()) {
         None => None,
@@ -665,16 +664,25 @@ fn cmd_import(args: &[String]) -> Result<(), String> {
         Some(value) if value == "tb" => Some(LayoutDirection::TopToBottom),
         Some(value) => return Err(format!("unknown direction `{value}` (use lr or tb)")),
     };
-    let source = std::fs::read_to_string(&input)
-        .map_err(|error| format!("cannot read `{input}`: {error}"))?;
     let stem = Path::new(&input)
         .file_stem()
         .map(|stem| stem.to_string_lossy().to_string())
         .unwrap_or_else(|| "diagram".to_owned());
 
-    let report = service()
-        .import_mermaid(&source, format, &stem, direction)
-        .map_err(|error| error.to_string())?;
+    let report = if flexuml_import::drawio::is_drawio_path(&input) {
+        if direction.is_some() {
+            return Err("Draw.io import preserves source placement. Omit --direction.".into());
+        }
+        flexuml_import::drawio::import_drawio_file(Path::new(&input))?
+    } else {
+        let format = ImportFormat::from_path(&input)
+            .ok_or_else(|| format!("Unsupported import file: {input}"))?;
+        let source = std::fs::read_to_string(&input)
+            .map_err(|error| format!("cannot read `{input}`: {error}"))?;
+        service()
+            .import_mermaid(&source, format, &stem, direction)
+            .map_err(|error| error.to_string())?
+    };
     for issue in &report.issues {
         let level = if issue.fatal { "error" } else { "warning" };
         eprintln!(

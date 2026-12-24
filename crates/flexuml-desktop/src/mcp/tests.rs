@@ -414,7 +414,7 @@ async fn tools_create_edit_guardrails_layout_export_and_persist() {
 
     let catalog = client.call_tool("get_catalog", json!({})).await;
     assert!(!catalog.0);
-    assert_eq!(catalog.1["diagrams"].as_array().unwrap().len(), 21);
+    assert_eq!(catalog.1["diagrams"].as_array().unwrap().len(), flexuml_domain::DiagramKind::ALL.len());
 
     let (error, created) = client
         .call_tool(
@@ -726,7 +726,7 @@ async fn get_example_returns_valid_markdown_for_all_kinds() {
         .iter()
         .map(|diagram| diagram["id"].as_str().unwrap().to_owned())
         .collect();
-    assert_eq!(kinds.len(), 21);
+    assert_eq!(kinds.len(), flexuml_domain::DiagramKind::ALL.len());
     for kind in kinds {
         let (error, example) = client.call_tool("get_example", json!({"kind": kind})).await;
         assert!(!error, "example for {kind}: {example}");

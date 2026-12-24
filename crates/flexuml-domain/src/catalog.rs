@@ -30,10 +30,11 @@ pub enum DiagramKind {
     Dag,
     Dfd,
     Graph,
+    CloudArchitecture,
 }
 
 impl DiagramKind {
-    pub const ALL: [DiagramKind; 21] = [
+    pub const ALL: [DiagramKind; 22] = [
         DiagramKind::Class,
         DiagramKind::Object,
         DiagramKind::Component,
@@ -55,6 +56,7 @@ impl DiagramKind {
         DiagramKind::Dag,
         DiagramKind::Dfd,
         DiagramKind::Graph,
+        DiagramKind::CloudArchitecture,
     ];
 
     pub fn id(self) -> &'static str {
@@ -80,6 +82,7 @@ impl DiagramKind {
             DiagramKind::Dag => "dag",
             DiagramKind::Dfd => "dfd",
             DiagramKind::Graph => "graph",
+            DiagramKind::CloudArchitecture => "cloud-architecture",
         }
     }
 
@@ -407,6 +410,8 @@ pub static ELEMENT_SPECS: &[ElementSpec] = &[
         90.0,
     ),
     // Generic graph
+    el("cloud_label", "Text label", "", 160.0, 40.0),
+    el("cloud_service", "Service card", "", 180.0, 100.0),
     el("graph_node", "Graph node", "Node", 180.0, 90.0),
     back(el("graph_group", "Group / cluster", "Group", 400.0, 300.0)),
     // Generic
@@ -779,6 +784,14 @@ pub static DIAGRAM_SPECS: &[DiagramSpec] = &[
         ],
         relationships: &["data_flow"],
         default_relationship: "data_flow",
+    },
+    DiagramSpec {
+        kind: DiagramKind::CloudArchitecture,
+        label: "Cloud Architecture",
+        description: "Cloud service icons, nested infrastructure boundaries and flows.",
+        elements: &["cloud_service", "graph_group", "cloud_label"],
+        relationships: &["graph_edge", "graph_link", "dependency"],
+        default_relationship: "graph_edge",
     },
     DiagramSpec {
         kind: DiagramKind::Graph,
