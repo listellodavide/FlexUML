@@ -3,6 +3,7 @@
 // delegated to the backend through the bridge (Tauri commands or mock).
 
 import { applyIcons, icon, escapeHtml as esc } from "./icons.js";
+import { cloudIcon, cloudIconMarkup, loadCloudIcons, searchCloudIcons } from "./cloud-icons.js";
 import { livePathFor } from "./live-document.js";
 import { welcomeThumb } from "./thumbs.js";
 import {
@@ -420,8 +421,15 @@ async function settleGeometryChange(ids, { baseline, snapshot, bypass }) {
   renderCanvas();
 }
 
-function childIdsOf(id) {
-  return S.diagram.elements.filter((child) => child.parent === id).map((child) => child.id);
+function movableGroup(el) {
+  const members = new Set([el]);
+  for (const parent of members) {
+    for (const child of S.diagram.elements) {
+      if (!child.locked && child.parent === parent.id) members.add(child);
+    }
+    if (S.diagram.kind !== "cloud-architecture") break;
+  }
+  return members;
 }
 
 function issueDisplay(issue) {
@@ -1034,6 +1042,22 @@ function renderPalette() {
       <span>${esc(es.label)}</span>
     </button>`;
   }).join("");
+  if (spec.id === "cloud-architecture") {
+    els.paletteElements.insertAdjacentHTML("beforeend", `<label class="cloud-icon-search-label" for="cloud-icon-search">Architecture icons</label>
+      <input class="input" type="search" id="cloud-icon-search" placeholder="Search service icons" />
+      <div class="palette-grid" id="cloud-icon-results"></div>`);
+    const search = els.paletteElements.querySelector("#cloud-icon-search");
+    const results = els.paletteElements.querySelector("#cloud-icon-results");
+    const update = () => {
+      results.innerHTML = searchCloudIcons(search.value).map((item) =>
+        `<button class="pal-item" draggable="true" data-add-kind="cloud_service" data-cloud-icon="${esc(item.id)}">
+          <span class="pi-icon">${cloudIconMarkup(item.id, 22)}</span>
+          <span>${esc(item.label)}</span>
+        </button>`).join("") || "<p>No matching icons</p>";
+    };
+    search.addEventListener("input", update);
+    update();
+  }
   renderRelationsPalette();
 }
 
@@ -1225,8 +1249,8 @@ function openImportModal() {
     <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="import-title">
       <div class="modal-head">
         <div>
-          <h2 id="import-title">Import Mermaid</h2>
-          <p>Paste a Mermaid diagram (flowchart, sequence, class, state or C4) or a Markdown document with mermaid blocks. The result opens as a new unsaved diagram.</p>
+          <h2 id="import-title">Import diagram</h2>
+          <p>Paste a Mermaid diagram (flowchart, sequence, class, state or C4) or choose a Mermaid, Markdown, draw.io, or editable draw.io PNG file.</p>
         </div>
         <button class="icon-btn" data-modal-close title="Close">${icon("close", 18)}</button>
       </div>
@@ -1244,7 +1268,7 @@ function openImportModal() {
   const source = modal.backdrop.querySelector("#import-source");
   const results = modal.backdrop.querySelector("#import-results");
 
-  const handleReport = async (report) => {
+  const handleReport = async (report, showWarnings = false) => {
     results.innerHTML = "";
     results.classList.remove("hidden");
     const fatal = report.issues.filter((issue) => issue.fatal);
@@ -1252,7 +1276,7 @@ function openImportModal() {
     if (report.diagrams.length === 0) {
       toast(`Nothing imported (${fatal.length} error${fatal.length === 1 ? "" : "s"})`, "error");
     }
-    if (report.diagrams.length === 1 && fatal.length === 0) {
+    if (report.diagrams.length === 1 && fatal.length === 0 && (!showWarnings || warnings.length === 0)) {
       await openImported(modal, report.diagrams[0].diagram);
       return;
     }
@@ -1271,7 +1295,7 @@ function openImportModal() {
     [...fatal, ...warnings].forEach((issue) => {
       const line = document.createElement("p");
       line.className = issue.fatal ? "import-error" : "import-warning";
-      line.textContent = `${issue.fatal ? "Error" : "Warning"} in «${issue.block}», line ${issue.line}: ${issue.message}`;
+      line.textContent = `${issue.fatal ? "Error" : "Warning"} in «${issue.block}»${issue.line ? `, line ${issue.line}` : ""}: ${issue.message}`;
       results.appendChild(line);
     });
   };
@@ -1292,7 +1316,10 @@ function openImportModal() {
   modal.backdrop.querySelector("#import-file").addEventListener("click", async () => {
     try {
       const path = await chooseImportPath();
-      if (path) await handleReport(await api.importMermaidFile(path));
+      if (!path) return;
+      const drawio = /\.(drawio|png)$/i.test(path);
+      const report = drawio ? await api.importDrawioFile(path) : await api.importMermaidFile(path);
+      await handleReport(report, drawio);
     } catch (error) {
       toast(String(error), "error");
     }
@@ -1751,7 +1778,7 @@ function updateInspectorGeometry(el) {
   set("f-h", el.height);
 }
 
-async function addElement(kind, drop = null, { bypassGuard = false } = {}) {
+async function addElement(kind, drop = null, { bypassGuard = false, iconId = null } = {}) {
   if (!S.diagram) return null;
   const spec = currentSpec();
   const es = S.elementSpecs[kind];
@@ -1820,13 +1847,21 @@ async function addElement(kind, drop = null, { bypassGuard = false } = {}) {
     if (!S.diagram) return null;
   }
   pushUndo();
+  const selectedIcon = kind === "cloud_service" ? cloudIcon(iconId) : null;
+  if (S.diagram.kind === "cloud-architecture" && drop) {
+    const groups = S.diagram.elements.filter((item) => item.kind === "graph_group"
+      && x >= item.x && y >= item.y
+      && x + es.width <= item.x + item.width && y + es.height <= item.y + item.height);
+    groups.sort((a, b) => a.width * a.height - b.width * b.height);
+    parent = groups[0]?.id || null;
+  }
   const existing = new Set(S.diagram.elements.map((el) => el.id));
   const id = uniqueId(kind, existing);
   const el = {
-    id, kind, name: es.defaultName || "",
+    id, kind, name: selectedIcon?.label || es.defaultName || (kind === "cloud_label" ? "Label" : kind === "cloud_service" ? "Service" : ""),
     x: Math.round(x), y: Math.round(y),
     width: es.width, height: es.height,
-    stereotype: null, attributes: [], methods: [], color: null, parent, locked: false, props: {},
+    stereotype: null, attributes: [], methods: [], color: null, parent, locked: false, props: selectedIcon ? { icon: selectedIcon.id } : {},
   };
   S.diagram.elements.push(el);
   S.selection = { type: "element", id };
@@ -1955,7 +1990,7 @@ async function nudgeSelected(event) {
     toast("The element is locked: unlock it to move it", "info");
     return;
   }
-  const ids = [el.id, ...childIdsOf(el.id).filter((childId) => !elementById(S.diagram, childId)?.locked)];
+  const ids = [...movableGroup(el)].map((item) => item.id);
   const snapshot = snapshotDiagram();
   const baseline = conflictKeys(ids);
   const bypass = event.altKey;
@@ -2201,11 +2236,7 @@ function onCanvasPointerDown(event) {
     if (!el) return;
     selectElement(id);
     if (el.locked) return;
-    const origins = new Map();
-    origins.set(el.id, { x: el.x, y: el.y });
-    for (const child of S.diagram.elements) {
-      if (child.parent === el.id && !child.locked) origins.set(child.id, { x: child.x, y: child.y });
-    }
+    const origins = new Map([...movableGroup(el)].map((item) => [item.id, { x: item.x, y: item.y }]));
     const ids = [...origins.keys()];
     S.interaction = {
       type: "drag", id, startWorld: world,
@@ -2404,14 +2435,16 @@ function onCanvasDrop(event) {
   if (!S.diagram) return;
   event.preventDefault();
   let kind = S.draggingPaletteKind;
+  let iconId = null;
   try {
+    iconId = event.dataTransfer.getData("application/x-flexuml-cloud-icon");
     kind = event.dataTransfer.getData("application/x-flexuml-element")
       || event.dataTransfer.getData("text/plain") || kind;
   } catch { /* ignore */ }
   S.draggingPaletteKind = null;
   if (!kind) return;
   const world = screenToWorld(event.clientX, event.clientY);
-  addElement(kind, world, { bypassGuard: event.altKey });
+  addElement(kind, world, { bypassGuard: event.altKey, iconId });
 }
 
 function onCanvasDoubleClick(event) {
@@ -2857,6 +2890,20 @@ function renderElementInspector(panel, el) {
   if (showStereotype) {
     fields.push(`<div class="field"><label for="f-stereotype">Stereotype</label><input id="f-stereotype" class="input" type="text" value="${esc(el.stereotype || "")}" placeholder="e.g. «entity»" /></div>`);
   }
+  if (S.diagram.kind === "cloud-architecture") {
+    const groups = S.diagram.elements.filter((item) => {
+      if (item.kind !== "graph_group" || item.id === el.id) return false;
+      const seen = new Set();
+      for (let parent = item.parent; parent && !seen.has(parent); parent = elementById(S.diagram, parent)?.parent) {
+        if (parent === el.id) return false;
+        seen.add(parent);
+      }
+      return true;
+    });
+    fields.push(`<div class="field"><label for="f-parent">Boundary</label>
+      <select id="f-parent" class="select"><option value="">None</option>${groups.map((item) =>
+        `<option value="${esc(item.id)}"${item.id === el.parent ? " selected" : ""}>${esc(item.name || item.id)}</option>`).join("")}</select></div>`);
+  }
   if (isTimingState && laneOptions.length) {
     fields.push(`<div class="field"><label for="f-parent">Timeline lane</label>
       <select id="f-parent" class="select">${laneOptions.map((lane) => `<option value="${esc(lane.id)}"${lane.id === el.parent ? " selected" : ""}>${esc(lane.name || lane.id)}</option>`).join("")}</select>
@@ -2990,8 +3037,16 @@ function renderElementInspector(panel, el) {
       apply(value);
     });
   };
-  geom("#f-x", (v) => { el.x = v; });
-  geom("#f-y", (v) => { el.y = v; });
+  const moveOnAxis = (axis, value) => {
+    if (S.diagram.kind === "cloud-architecture" && el.kind === "graph_group") {
+      const delta = value - el[axis];
+      for (const item of movableGroup(el)) item[axis] += delta;
+    } else {
+      el[axis] = value;
+    }
+  };
+  geom("#f-x", (v) => moveOnAxis("x", v));
+  geom("#f-y", (v) => moveOnAxis("y", v));
   geom("#f-w", (v) => { el.width = Math.max(24, v); });
   geom("#f-h", (v) => { el.height = Math.max(8, v); });
 
@@ -3055,6 +3110,12 @@ function renderRelationshipInspector(panel, rel) {
     inherited: effectiveRelationshipColor(S.diagram, { ...rel, color: null }),
   }));
   fields.push(lineWeightFieldMarkup(rel));
+  if (S.diagram.kind === "cloud-architecture") {
+    const dashed = (rel.props?.style ?? (rel.kind === "dependency" ? "dashed" : "solid")) === "dashed";
+    fields.push(`<div class="field"><label for="f-rel-style">Line style</label>
+      <select class="select" id="f-rel-style"><option value="solid">Solid</option>
+      <option value="dashed"${dashed ? " selected" : ""}>Dashed</option></select></div>`);
+  }
   fields.push(`<div class="field"><label for="f-rel-props">Properties</label>
       <textarea id="f-rel-props" class="textarea" rows="3" placeholder="key: value">${esc(propsTextareaValue(rel.props))}</textarea>
       <span class="hint">One <code>key: value</code> per line.</span></div>`);
@@ -3073,6 +3134,15 @@ function renderRelationshipInspector(panel, rel) {
       <button class="btn btn-outline btn-small" id="f-rel-reset"${rel.waypoints.length || smartLayoutOn() ? "" : " disabled"}>${icon("refresh", 15)}<span>Reset route</span></button>
       <button class="btn btn-outline btn-small danger" id="f-rel-delete">${icon("trash", 15)}<span>Delete relationship</span></button>
     </div>`;
+
+  panel.querySelector("#f-rel-style")?.addEventListener("change", (event) => {
+    pushUndo();
+    rel.props.style = event.target.value;
+    markDirty();
+    renderInspector();
+    renderCanvas();
+    scheduleMdRefresh();
+  });
 
   bindLive(panel.querySelector("#f-rel-label"), (input) => {
     rel.label = input.value.trim() || null;
@@ -3894,7 +3964,7 @@ function wireEvents() {
   // Palette
   els.paletteElements.addEventListener("click", (event) => {
     const item = event.target.closest("[data-add-kind]");
-    if (item) addElement(item.dataset.addKind, null);
+    if (item) addElement(item.dataset.addKind, null, { iconId: item.dataset.cloudIcon });
   });
   els.paletteElements.addEventListener("dragstart", (event) => {
     const item = event.target.closest("[data-add-kind]");
@@ -3903,6 +3973,9 @@ function wireEvents() {
     S.draggingPaletteKind = kind;
     try {
       event.dataTransfer.setData("application/x-flexuml-element", kind);
+      if (item.dataset.cloudIcon) {
+        event.dataTransfer.setData("application/x-flexuml-cloud-icon", item.dataset.cloudIcon);
+      }
       event.dataTransfer.setData("text/plain", kind);
       event.dataTransfer.effectAllowed = "copy";
     } catch { /* ignore */ }
@@ -4016,6 +4089,7 @@ async function boot() {
 
   try {
     const catalog = await api.getCatalog();
+    await loadCloudIcons().catch((error) => toast(String(error), "error"));
     S.catalog = catalog;
     for (const spec of catalog.diagrams || []) {
       S.kindMap[spec.id] = spec;

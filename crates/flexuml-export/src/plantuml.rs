@@ -1,4 +1,4 @@
-//! PlantUML exporter covering all 21 UML, C4, DAG, DFD and graph kinds.
+//! PlantUML exporter covering all 22 UML, C4, DAG, DFD and graph kinds.
 
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -25,7 +25,7 @@ pub fn export(diagram: &Diagram) -> String {
         | DiagramKind::C4Container
         | DiagramKind::C4Component
         | DiagramKind::C4Code => c4_like(diagram),
-        DiagramKind::Dag | DiagramKind::Dfd | DiagramKind::Graph => graph_like(diagram),
+        DiagramKind::Dag | DiagramKind::Dfd | DiagramKind::Graph | DiagramKind::CloudArchitecture => graph_like(diagram),
     };
     let mut out = String::from("@startuml\n");
     let title = plantuml_text(&diagram.title);

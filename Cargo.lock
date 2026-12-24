@@ -927,16 +927,20 @@ dependencies = [
  "flexuml-domain",
  "flexuml-samples",
  "resvg",
+ "serde_json",
 ]
 
 [[package]]
 name = "flexuml-import"
 version = "0.3.0"
 dependencies = [
+ "base64 0.23.1",
+ "flate2",
  "flexuml-application",
  "flexuml-domain",
  "flexuml-export",
  "flexuml-samples",
+ "roxmltree",
 ]
 
 [[package]]

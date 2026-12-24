@@ -60,7 +60,7 @@ Delimited by two `---` lines at the beginning of the file (after an optional BOM
 | Field | Required | Description |
 | --- | --- | --- |
 | `flexuml` | yes | Format version. Currently `1`. |
-| `type` | yes | Diagram type: one of the 21 ids listed in [uml-support.md](uml-support.md#summary) (for example `class`, `sequence`, `c4-context`, `dag`, `dfd`, `graph`). |
+| `type` | yes | Diagram type: one of the 22 ids listed in [uml-support.md](uml-support.md#summary) (for example `class`, `sequence`, `c4-context`, `dag`, `dfd`, `graph`, `cloud-architecture`). |
 | `title` | yes | Diagram title (string, may be empty in the file; the domain requires it to be non-empty). |
 
 Optional metadata and export switches (all omitted from the file when empty or at their default):
@@ -240,7 +240,8 @@ Passing this file to `flexuml validate file.md` (or opening it in the GUI) loads
 | `direction` | `communication_path`, relationships | `forward`, `bidirectional` | Arrow direction. |
 | `technology` | C4 elements and relationships | free text, e.g. `Rust, Axum` | Technology label of the C4 element. |
 | `shape` | graph and DFD elements | e.g. `hexagon`, `rounded`, `box` | Node shape. |
-| `style` | relationships (graph) | e.g. `dashed` | Line style. |
+| `style` | Cloud Architecture relationships | `solid`, `dashed` | Line style. |
+| `icon` | `cloud_service` | e.g. `aws-sqs`, `azure-cosmos-db` | Bundled icon identifier. |
 
 A complete example with the `locked` flag, a relationship with `waypoints` and some `props`:
 

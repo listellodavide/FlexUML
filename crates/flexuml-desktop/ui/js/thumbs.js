@@ -278,6 +278,15 @@ const THUMBS = {
     <path d="M70 22 l7 4 l-7 4" fill="none" stroke="var(--c-edge)" stroke-width="1.4"/>
     <path d="M70 80 l7 4 l-7 4" fill="none" stroke="var(--c-edge)" stroke-width="1.4"/>
   `),
+  "cloud-architecture": () => svg(`
+    <rect x="12" y="12" width="93" height="84" rx="8" ${S}/>
+    <rect x="115" y="12" width="93" height="84" rx="8" ${S}/>
+    <rect x="34" y="36" width="48" height="36" rx="5" ${ACC}/>
+    <rect x="138" y="36" width="48" height="36" rx="5" ${ACC}/>
+    <path d="M47 48h5v12h-5z M57 48h5v12h-5z M67 48h5v12h-5z" ${LINE}/>
+    <path d="M163 43l-9 13h7l-2 9 10-13h-7z" ${LINE}/>
+    <path d="M82 54h56m-6-4 6 4-6 4" ${LINE} stroke-dasharray="4 3"/>
+  `),
   graph: () => svg(`
     <rect x="88" y="8" width="124" height="94" rx="10" fill="var(--c-accent-soft)" fill-opacity=".35" stroke="var(--c-accent)" stroke-width="1.3" stroke-dasharray="6 4"/>
     <circle cx="30" cy="36" r="13" ${S}/>

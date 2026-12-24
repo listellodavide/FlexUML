@@ -6,7 +6,7 @@ use std::sync::Arc;
 use std::time::UNIX_EPOCH;
 
 use base64::Engine as _;
-use flexuml_application::{DiagramUseCases, ExportFormat, ExportOptions, ImportFormat};
+use flexuml_application::{DiagramUseCases, ExportFormat, ExportOptions, ImportFormat, ImportReport};
 use flexuml_domain::{check_layout, DiagramKind, LayoutDirection, LayoutOptions};
 use flexuml_export::DecorSwitches;
 use flexuml_samples::sample_diagram;
@@ -124,7 +124,11 @@ fn import_report_dto(
         .service
         .import_mermaid(source, format, default_title, None)
         .map_err(|error| error.to_string())?;
-    Ok(ImportReportDto {
+    Ok(report_dto(report))
+}
+
+fn report_dto(report: ImportReport) -> ImportReportDto {
+    ImportReportDto {
         diagrams: report
             .diagrams
             .iter()
@@ -143,7 +147,7 @@ fn import_report_dto(
                 fatal: issue.fatal,
             })
             .collect(),
-    })
+    }
 }
 
 /// Imports pasted Mermaid text (`markdown` = true for Markdown with ```mermaid blocks).
@@ -176,6 +180,11 @@ pub fn import_mermaid_file(
         .map(|stem| stem.to_string_lossy().to_string())
         .unwrap_or_else(|| "diagram".to_owned());
     import_report_dto(&state, &source, format, &stem)
+}
+
+#[tauri::command]
+pub fn import_drawio_file(path: String) -> Result<ImportReportDto, String> {
+    flexuml_import::drawio::import_drawio_file(std::path::Path::new(&path)).map(report_dto)
 }
 
 #[tauri::command]

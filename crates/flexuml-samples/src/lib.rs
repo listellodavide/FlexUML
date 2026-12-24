@@ -91,6 +91,7 @@ fn build_sample(kind: DiagramKind) -> Diagram {
         DiagramKind::Dag => dag_sample(),
         DiagramKind::Dfd => dfd_sample(),
         DiagramKind::Graph => graph_sample(),
+        DiagramKind::CloudArchitecture => cloud_architecture_sample(),
     }
 }
 
@@ -966,6 +967,26 @@ fn dfd_sample() -> Diagram {
             rel("f4", "data_flow", "fulfil", "inventory").with_label("reserve items"),
             rel("f5", "data_flow", "inventory", "supplier")
                 .with_label("reorder request"),
+        ])
+}
+
+fn cloud_architecture_sample() -> Diagram {
+    let kind = DiagramKind::CloudArchitecture;
+    Diagram::new(kind, "Order event processing")
+        .with_id(sample_id(kind))
+        .with_elements([
+            sized("region", "graph_group", "AWS Frankfurt", 40.0, 40.0, 588.0, 300.0),
+            el("orders", "cloud_service", "Order queue", 80.0, 130.0)
+                .with_parent("region")
+                .with_prop("icon", "aws-sqs"),
+            el("consumer", "cloud_service", "Order consumer", 440.0, 130.0)
+                .with_parent("region")
+                .with_prop("icon", "aws-lambda"),
+        ])
+        .with_relationships([
+            rel("consume", "graph_edge", "orders", "consumer")
+                .with_label("Order events")
+                .with_prop("style", "dashed"),
         ])
 }
 

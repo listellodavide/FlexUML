@@ -2,6 +2,7 @@
 // Pure presentation: every function receives domain-shaped data and returns
 // SVG markup strings in world coordinates.
 
+import { cloudIconMarkup } from "./cloud-icons.js";
 import { escapeHtml as esc } from "./icons.js";
 import { relationshipPoints, wrapLines, truncateChars } from "./geometry.js";
 
@@ -467,6 +468,8 @@ export function elementFrontMarkup(source, ctx = {}) {
     case "dfd_process": inner = dfdProcessMarkup(el); break;
     case "dfd_data_store": inner = dfdDataStoreMarkup(el); break;
     case "dfd_external_entity": inner = flatBoxMarkup(el, "external entity", 6); break;
+    case "cloud_service": inner = cloudServiceMarkup(el); break;
+    case "cloud_label": inner = cloudLabelMarkup(el); break;
     case "graph_node": inner = graphNodeMarkup(el); break;
     case "actor": inner = actorMarkup(el); break;
     case "use_case": inner = useCaseMarkup(el); break;
@@ -1124,6 +1127,30 @@ function luminance(hex) {
 
 // --- boundaries, regions, activations, DAG / DFD / graph nodes -------------
 
+function cloudLabelMarkup(el) {
+  if (el.props?.shape === "dot") {
+    const { x, y, width: w, height: h } = el;
+    const color = safeColor(el.color) || "var(--c-border-strong)";
+    return `<ellipse class="uml-shape" cx="${r(x + w / 2)}" cy="${r(y + h / 2)}" rx="${r(w / 2)}" ry="${r(h / 2)}" fill="${color}"/>`;
+  }
+  const size = 14;
+  const lines = wrapLines(el.name, Math.max(el.width - 12, 12), size, 4);
+  return `<rect class="uml-shape" x="${r(el.x)}" y="${r(el.y)}" width="${r(el.width)}" height="${r(el.height)}" fill="transparent"/>`
+    + textBlock(lines, el.x + el.width / 2, el.y + 16, { size, weight: 600 });
+}
+
+function cloudServiceMarkup(el) {
+  const { x, y, width: w, height: h } = el;
+  const size = Math.min(34, w * 0.6, h * 0.42);
+  const center = x + w / 2;
+  const lines = wrapLines(el.name, Math.max(w - 16, 12), 13, 3);
+  const color = safeColor(el.color) || "var(--c-border-strong)";
+  return `<rect class="uml-shape" x="${r(x)}" y="${r(y)}" width="${r(w)}" height="${r(h)}" rx="8"
+    fill="var(--c-surface)" stroke="${color}" stroke-width="1.5"/>`
+    + `<g transform="translate(${r(center - size / 2)} ${r(y + 8)})">${cloudIconMarkup(el.props?.icon, size)}</g>`
+    + textBlock(lines, center, y + size + 27, { size: 13, weight: 600 });
+}
+
 function dashAttr(el) {
   return el.props && el.props.style === "dashed" ? ` stroke-dasharray="7 5"` : "";
 }
@@ -1515,6 +1542,8 @@ export function relationshipMarkup(rel, diagram, ctx = {}) {
   const to = elementById(diagram, rel.to);
   if (!from || !to) return "";
   const style = REL_STYLE[rel.kind] || { end: "open" };
+  const dashed = diagram.kind === "cloud-architecture" && rel.props?.style
+    ? rel.props.style === "dashed" : style.dash;
   const { self, points } = edgeGeometry(rel, from, to, diagram, ctx);
   const spec = lineWeightSpec(diagram, rel);
   const sw = spec.stroke + (selected ? 0.8 : 0);
@@ -1533,7 +1562,7 @@ export function relationshipMarkup(rel, diagram, ctx = {}) {
   }
 
   let out = `<g class="${cls}" data-rel-id="${esc(rel.id)}"${edgeColorStyle(rel, diagram)}>`;
-  out += `<path class="edge-line" d="${pathFrom(linePoints)}"${style.dash ? ' stroke-dasharray="7 5"' : ""} style="stroke-width:${sw}"/>`;
+  out += `<path class="edge-line" d="${pathFrom(linePoints)}"${dashed ? ' stroke-dasharray="7 5"' : ""} style="stroke-width:${sw}"/>`;
   out += `<path class="edge-halo" d="${pathFrom(points)}"/>`;
 
   // markers at target

@@ -1,6 +1,6 @@
 # UML 2.5 Support
 
-FlexUML covers **21 diagram types** (the **14 UML 2.5 diagrams**, the **4 C4 diagrams**, a **DAG** diagram, a **data flow diagram** (DFD) and a **generic graph**) with **72 elements** and **38 relationships** defined in the domain (`crates/flexuml-domain/src/catalog.rs`). The catalog is the **single source of truth**: the UI palette, creation defaults, validation, and `ui/catalog.json` are all derived from it.
+FlexUML covers **22 diagram types** (the **14 UML 2.5 diagrams**, the **4 C4 diagrams**, a **DAG** diagram, a **data flow diagram** (DFD) a **generic graph**, and **Cloud Architecture**) with **74 elements** and **38 relationships** defined in the domain (`crates/flexuml-domain/src/catalog.rs`). The catalog is the **single source of truth**: the UI palette, creation defaults, validation, and `ui/catalog.json` are all derived from it.
 
 To regenerate the JSON catalog from the domain:
 
@@ -33,8 +33,9 @@ cargo run -p flexuml-cli -- catalog --out crates/flexuml-desktop/ui/catalog.json
 | DAG / pipeline diagram | `dag` | 4 | 1 | `flowchart LR` with input/output terminals | card shapes with `<<input>>`/`<<output>>` |
 | Data flow diagram | `dfd` | 4 | 1 | `flowchart LR` with DFD shapes (process, store, entity) | rectangles, database and actor shapes |
 | Generic graph | `graph` | 3 | 3 | `flowchart` with groups as subgraphs | group and node shapes with custom colors |
+| Cloud Architecture | `cloud-architecture` | 3 | 3 | `flowchart` with groups and service labels | group, service, and flow labels |
 
-Total: **72 distinct elements** and **38 distinct relationships**, reusable across multiple diagram types.
+Total: **74 distinct elements** and **38 distinct relationships**, reusable across multiple diagram types.
 
 ## Details by Diagram Type
 
@@ -600,6 +601,10 @@ Default relationship in the palette: `data_flow`.
 | `data_flow` | Data flow | — | yes |
 
 > **On canvas:** Processes, data stores and external entities are regular elements; `data_flow` arrows connect them and can carry a label.
+
+### Cloud Architecture (`cloud-architecture`)
+
+Service cards, nested boundaries, and text labels use `cloud_service`, `graph_group`, and `cloud_label`. The AWS, Azure, and generic icon IDs are saved in `props.icon`. See [Cloud Architecture](cloud-architecture.md) for palette, export, and draw.io import details.
 
 ### Generic graph (`graph`)
 

@@ -51,6 +51,7 @@ export const api = {
   parseMarkdown: (markdown) => invoke("parse_markdown", { markdown }),
   openDocument: (path) => invoke("open_document", { path }),
   importMermaid: (source, markdown) => invoke("import_mermaid", { source, markdown }),
+  importDrawioFile: (path) => invoke("import_drawio_file", { path }),
   importMermaidFile: (path) => invoke("import_mermaid_file", { path }),
   saveDocument: (path, diagram) => invoke("save_document", { path, diagram }),
   // `options`: { frame, showTitle, titleBlock, sourcePath, scale } (all optional).
@@ -128,8 +129,8 @@ export async function chooseImportPath() {
   if (tauriDialog && tauriDialog.open) {
     const selected = await tauriDialog.open({
       multiple: false,
-      title: "Import Mermaid file",
-      filters: [{ name: "Mermaid", extensions: ["mmd", "mermaid", "md", "markdown"] }],
+      title: "Import diagram file",
+      filters: [{ name: "Diagram files", extensions: ["mmd", "mermaid", "md", "markdown", "drawio", "png"] }],
     });
     if (!selected) return null;
     if (typeof selected === "string") return selected;
