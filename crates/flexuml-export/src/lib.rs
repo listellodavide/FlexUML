@@ -1,5 +1,6 @@
 //! Driven adapter: exports diagrams to Mermaid and PlantUML.
 
+mod cloud_icon;
 mod decor;
 mod mermaid;
 mod plantuml;
@@ -8,6 +9,7 @@ mod util;
 
 use flexuml_application::{AppError, DiagramExporter, ExportFormat, ExportOptions};
 
+pub use cloud_icon::encode_cloud_icon;
 pub use decor::{export_options, frame_abbreviation, iso_from_unix, today_iso, DecorSwitches};
 use flexuml_domain::Diagram;
 pub(crate) use svg::{esc as svg_esc, num as svg_num};

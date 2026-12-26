@@ -51,6 +51,8 @@ export const api = {
   parseMarkdown: (markdown) => invoke("parse_markdown", { markdown }),
   openDocument: (path) => invoke("open_document", { path }),
   importMermaid: (source, markdown) => invoke("import_mermaid", { source, markdown }),
+  loadAzureIcons: () => tauriInvoke ? invoke("load_azure_icons") : Promise.resolve([]),
+  importAzureIcons: (path) => invoke("import_azure_icons", { path }),
   importDrawioFile: (path) => invoke("import_drawio_file", { path }),
   importMermaidFile: (path) => invoke("import_mermaid_file", { path }),
   saveDocument: (path, diagram) => invoke("save_document", { path, diagram }),
@@ -115,7 +117,7 @@ export async function chooseOpenPath() {
     const selected = await tauriDialog.open({
       multiple: false,
       title: "Open FlexUML diagram",
-      filters: [{ name: "FlexUML Markdown", extensions: ["md", "markdown"] }],
+      filters: [{ name: "FlexUML documents", extensions: ["md", "markdown", "c4", "c4ar", "c4cx", "c4ct", "c4cp", "c4cd"] }],
     });
     if (!selected) return null;
     if (typeof selected === "string") return selected;
@@ -125,12 +127,21 @@ export async function chooseOpenPath() {
   return mockOpenDialog();
 }
 
+export async function chooseAzureIconPack(directory = false) {
+  if (!tauriDialog?.open) throw new Error("Import Azure icons in the desktop app.");
+  return tauriDialog.open({
+    multiple: false,
+    title: directory ? "Choose an Azure icon folder" : "Choose an Azure icon ZIP",
+    ...(directory ? { directory: true } : { filters: [{ name: "Azure icon pack", extensions: ["zip"] }] }),
+  });
+}
+
 export async function chooseImportPath() {
   if (tauriDialog && tauriDialog.open) {
     const selected = await tauriDialog.open({
       multiple: false,
       title: "Import diagram file",
-      filters: [{ name: "Diagram files", extensions: ["mmd", "mermaid", "md", "markdown", "drawio", "png"] }],
+      filters: [{ name: "Diagram files", extensions: ["mmd", "mermaid", "md", "markdown", "c4", "c4ar", "c4cx", "c4ct", "c4cp", "c4cd", "drawio", "png"] }],
     });
     if (!selected) return null;
     if (typeof selected === "string") return selected;

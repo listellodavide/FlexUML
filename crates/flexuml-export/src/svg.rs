@@ -790,11 +790,25 @@ fn render_element(out: &mut String, el: &Element) {
                 .unwrap_or(&CLOUD_ICONS[0]);
             let _ = write!(
                 out,
-                r#"<rect x="{}" y="{}" width="{}" height="{}" rx="8" fill="{SURFACE}" stroke="{stroke_color}" stroke-width="1.5"/><svg x="{}" y="{}" width="{}" height="{}" viewBox="0 0 24 24"><path d="{}" fill="none" stroke="{}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>"#,
-                num(x), num(y), num(w), num(h), num(cx - size / 2.0), num(y + 8.0),
-                num(size), num(size), esc(icon["path"].as_str().unwrap_or_default()),
-                esc(icon["color"].as_str().unwrap_or_default()),
+                r#"<rect x="{}" y="{}" width="{}" height="{}" rx="8" fill="{SURFACE}" stroke="{stroke_color}" stroke-width="1.5"/>"#,
+                num(x), num(y), num(w), num(h),
             );
+            let icon_x = num(cx - size / 2.0);
+            let icon_y = num(y + 8.0);
+            let icon_size = num(size);
+            if let Some(encoded) = el.props.get("iconSvg").and_then(|svg| crate::cloud_icon::checked_cloud_icon(svg)) {
+                let _ = write!(
+                    out,
+                    r#"<image x="{icon_x}" y="{icon_y}" width="{icon_size}" height="{icon_size}" href="data:image/svg+xml;base64,{encoded}"/>"#,
+                );
+            } else {
+                let _ = write!(
+                    out,
+                    r#"<svg x="{icon_x}" y="{icon_y}" width="{icon_size}" height="{icon_size}" viewBox="0 0 24 24"><path d="{}" fill="none" stroke="{}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>"#,
+                    esc(icon["path"].as_str().unwrap_or_default()),
+                    esc(icon["color"].as_str().unwrap_or_default()),
+                );
+            }
             let lines = flexuml_domain::text::wrap_lines(&el.name, (w - 16.0).max(12.0), 13.0, 3);
             text_lines(out, &lines, cx, y + size + 27.0, 13.0, 600, "middle", INK, 16.9);
         }
@@ -2058,6 +2072,21 @@ mod tests {
         assert!(svg.contains("Order consumer"));
         assert!(svg.contains("Order events"));
         assert!(svg.contains("stroke-dasharray=\"7 5\""));
+        let png = render_png(&diagram, 1.0, &ExportOptions::default()).unwrap();
+        assert!(png.starts_with(b"\x89PNG\r\n\x1a\n"));
+    }
+
+    #[test]
+    fn imported_azure_artwork_is_embedded_and_rasterizable() {
+        let icon = crate::encode_cloud_icon(br#"<svg xmlns="http://www.w3.org/2000/svg" width="30" height="15"><rect width="30" height="15" fill="red"/></svg>"#).unwrap();
+        let diagram = Diagram::new(DiagramKind::CloudArchitecture, "Azure VNet")
+            .with_elements([Element::with_catalog_size("network", "cloud_service", "Virtual network", 0.0, 0.0)
+                .with_prop("icon", "azure-pack-vnet")
+                .with_prop("iconSvg", icon)]);
+        let svg = export(&diagram);
+        assert!(svg.contains("href=\"data:image/svg+xml;base64,"));
+        let tree = resvg::usvg::Tree::from_str(&svg, &Default::default()).unwrap();
+        assert!(tree.to_string(&Default::default()).contains("<image"));
         let png = render_png(&diagram, 1.0, &ExportOptions::default()).unwrap();
         assert!(png.starts_with(b"\x89PNG\r\n\x1a\n"));
     }

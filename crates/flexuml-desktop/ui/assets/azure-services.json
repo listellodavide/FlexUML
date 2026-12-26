@@ -1,0 +1,1624 @@
+[
+  {
+    "id": "azure-service-anomaly-detector",
+    "label": "Anomaly Detector",
+    "category": "AI + Machine Learning",
+    "hints": [
+      "anomaly-detector",
+      "Cognitive-Services"
+    ]
+  },
+  {
+    "id": "azure-service-azure-bot-service",
+    "label": "Azure AI Bot Service",
+    "category": "AI + Machine Learning",
+    "hints": [
+      "azure-bot-service",
+      "Bot-Services"
+    ]
+  },
+  {
+    "id": "azure-service-ai-gateway",
+    "label": "Azure AI Gateway",
+    "category": "AI + Machine Learning",
+    "hints": [
+      "ai-gateway",
+      "ApiManagementService"
+    ]
+  },
+  {
+    "id": "azure-service-health-bot",
+    "label": "Azure AI Health Bot",
+    "category": "AI + Machine Learning",
+    "hints": [
+      "health-bot",
+      "Bot-Services"
+    ]
+  },
+  {
+    "id": "azure-service-immersive-reader",
+    "label": "Azure AI Immersive Reader",
+    "category": "AI + Machine Learning",
+    "hints": [
+      "immersive-reader",
+      "Cognitive-Services"
+    ]
+  },
+  {
+    "id": "azure-service-ai-search",
+    "label": "Azure AI Search",
+    "category": "AI + Machine Learning",
+    "hints": [
+      "ai-search",
+      "Search-Services"
+    ],
+    "iconId": "azure-pack-10044"
+  },
+  {
+    "id": "azure-service-video-indexer",
+    "label": "Azure AI Video Indexer",
+    "category": "AI + Machine Learning",
+    "hints": [
+      "video-indexer",
+      "Cognitive-Services"
+    ]
+  },
+  {
+    "id": "azure-service-azure-databricks",
+    "label": "Azure Databricks",
+    "category": "AI + Machine Learning",
+    "hints": [
+      "azure-databricks",
+      "Analysis-Services"
+    ]
+  },
+  {
+    "id": "azure-service-ai-document-intelligence",
+    "label": "Azure Document Intelligence in Foundry Tools",
+    "category": "AI + Machine Learning",
+    "hints": [
+      "ai-document-intelligence",
+      "Cognitive-Services"
+    ]
+  },
+  {
+    "id": "azure-service-ai-language",
+    "label": "Azure Language in Foundry Tools",
+    "category": "AI + Machine Learning",
+    "hints": [
+      "ai-language",
+      "Cognitive-Services"
+    ]
+  },
+  {
+    "id": "azure-service-azure-machine-learning",
+    "label": "Azure Machine Learning",
+    "category": "AI + Machine Learning",
+    "hints": [
+      "azure-machine-learning",
+      "Cognitive-Services"
+    ]
+  },
+  {
+    "id": "azure-service-open-datasets",
+    "label": "Azure Open Datasets",
+    "category": "AI + Machine Learning",
+    "hints": [
+      "open-datasets",
+      "Data-Shares"
+    ]
+  },
+  {
+    "id": "azure-service-azure-openai",
+    "label": "Azure OpenAI Service",
+    "category": "AI + Machine Learning",
+    "hints": [
+      "azure-openai",
+      "mono-azure-openai"
+    ]
+  },
+  {
+    "id": "azure-service-ai-speech",
+    "label": "Azure Speech in Foundry Tools",
+    "category": "AI + Machine Learning",
+    "hints": [
+      "ai-speech",
+      "Cognitive-Services"
+    ]
+  },
+  {
+    "id": "azure-service-ai-translator",
+    "label": "Azure Translator in Foundry Tools",
+    "category": "AI + Machine Learning",
+    "hints": [
+      "ai-translator",
+      "Cognitive-Services"
+    ]
+  },
+  {
+    "id": "azure-service-ai-vision",
+    "label": "Azure Vision in Foundry Tools",
+    "category": "AI + Machine Learning",
+    "hints": [
+      "ai-vision",
+      "Search-Grid"
+    ]
+  },
+  {
+    "id": "azure-service-ai-content-safety",
+    "label": "Content Safety in Foundry Control Plane",
+    "category": "AI + Machine Learning",
+    "hints": [
+      "ai-content-safety",
+      "mono-ai-content-safety"
+    ],
+    "iconId": "azure-pack-03390"
+  },
+  {
+    "id": "azure-service-ai-services",
+    "label": "Foundry Tools",
+    "category": "AI + Machine Learning",
+    "hints": [
+      "ai-services",
+      "Cognitive-Services"
+    ]
+  },
+  {
+    "id": "azure-service-agent-framework",
+    "label": "Microsoft Agent Framework",
+    "category": "AI + Machine Learning",
+    "hints": [
+      "agent-framework",
+      "AiFoundry"
+    ]
+  },
+  {
+    "id": "azure-service-microsoft-foundry",
+    "label": "Microsoft Foundry",
+    "category": "AI + Machine Learning",
+    "hints": [
+      "microsoft-foundry",
+      "AiFoundry"
+    ]
+  },
+  {
+    "id": "azure-service-analysis-services",
+    "label": "Azure Analysis Services",
+    "category": "Analytics",
+    "hints": [
+      "analysis-services",
+      "Analysis-Services"
+    ]
+  },
+  {
+    "id": "azure-service-data-explorer",
+    "label": "Azure Data Explorer",
+    "category": "Analytics",
+    "hints": [
+      "data-explorer",
+      "Azure-Data-Explorer-Clusters"
+    ]
+  },
+  {
+    "id": "azure-service-data-lake-storage",
+    "label": "Azure Data Lake Storage",
+    "category": "Analytics",
+    "hints": [
+      "data-lake-storage",
+      "Data-Lake-Storage-Gen1"
+    ]
+  },
+  {
+    "id": "azure-service-data-share",
+    "label": "Azure Data Share",
+    "category": "Analytics",
+    "hints": [
+      "data-share",
+      "Data-Shares"
+    ]
+  },
+  {
+    "id": "azure-service-hdinsight",
+    "label": "Azure HDInsight",
+    "category": "Analytics",
+    "hints": [
+      "hdinsight",
+      "HD-Insight-Clusters"
+    ]
+  },
+  {
+    "id": "azure-service-stream-analytics",
+    "label": "Azure Stream Analytics",
+    "category": "Analytics",
+    "hints": [
+      "stream-analytics",
+      "Stream-Analytics-Jobs"
+    ]
+  },
+  {
+    "id": "azure-service-synapse",
+    "label": "Azure Synapse Analytics",
+    "category": "Analytics",
+    "hints": [
+      "synapse",
+      "Azure-Synapse-Analytics"
+    ]
+  },
+  {
+    "id": "azure-service-fabric",
+    "label": "Microsoft Fabric",
+    "category": "Analytics",
+    "hints": [
+      "fabric",
+      "mono-fabric"
+    ]
+  },
+  {
+    "id": "azure-service-purview",
+    "label": "Microsoft Purview",
+    "category": "Analytics",
+    "hints": [
+      "purview",
+      "Compliance"
+    ]
+  },
+  {
+    "id": "azure-service-power-bi-embedded",
+    "label": "Power BI Embedded",
+    "category": "Analytics",
+    "hints": [
+      "power-bi-embedded",
+      "Analysis-Services"
+    ]
+  },
+  {
+    "id": "azure-service-lab-services",
+    "label": "Azure Lab Services",
+    "category": "Azure Virtual Desktop",
+    "hints": [
+      "lab-services",
+      "Lab-Services"
+    ]
+  },
+  {
+    "id": "azure-service-azure-virtual-desktop",
+    "label": "Azure Virtual Desktop",
+    "category": "Azure Virtual Desktop",
+    "hints": [
+      "azure-virtual-desktop",
+      "Windows-Virtual-Desktop"
+    ]
+  },
+  {
+    "id": "azure-service-citrix-virtual",
+    "label": "Citrix Virtual Apps and Desktops for Azure",
+    "category": "Azure Virtual Desktop",
+    "hints": [
+      "citrix-virtual",
+      "Windows-Virtual-Desktop"
+    ]
+  },
+  {
+    "id": "azure-service-vmware-horizon",
+    "label": "VMware Horizon Cloud on Microsoft Azure",
+    "category": "Azure Virtual Desktop",
+    "hints": [
+      "vmware-horizon",
+      "Windows-Virtual-Desktop"
+    ]
+  },
+  {
+    "id": "azure-service-app-service",
+    "label": "Azure App Service",
+    "category": "Compute",
+    "hints": [
+      "app-service",
+      "AppServices"
+    ],
+    "iconId": "azure-pack-10035"
+  },
+  {
+    "id": "azure-service-batch",
+    "label": "Azure Batch",
+    "category": "Compute",
+    "hints": [
+      "batch",
+      "BatchAccounts"
+    ]
+  },
+  {
+    "id": "azure-service-cyclecloud",
+    "label": "Azure CycleCloud",
+    "category": "Compute",
+    "hints": [
+      "cyclecloud",
+      "Batch-Accounts"
+    ]
+  },
+  {
+    "id": "azure-service-dedicated-host",
+    "label": "Azure Dedicated Host",
+    "category": "Compute",
+    "hints": [
+      "dedicated-host",
+      "VirtualMachines"
+    ]
+  },
+  {
+    "id": "azure-service-azure-functions",
+    "label": "Azure Functions",
+    "category": "Compute",
+    "hints": [
+      "azure-functions",
+      "FunctionApp"
+    ],
+    "iconId": "azure-pack-10029"
+  },
+  {
+    "id": "azure-service-azure-linux",
+    "label": "Azure Linux",
+    "category": "Compute",
+    "hints": [
+      "azure-linux",
+      "mono-azure-linux"
+    ]
+  },
+  {
+    "id": "azure-service-quantum",
+    "label": "Azure Quantum",
+    "category": "Compute",
+    "hints": [
+      "quantum",
+      "Cognitive-Services"
+    ]
+  },
+  {
+    "id": "azure-service-spot-vms",
+    "label": "Azure Spot Virtual Machines",
+    "category": "Compute",
+    "hints": [
+      "spot-vms",
+      "VirtualMachines"
+    ],
+    "iconId": "azure-pack-02695"
+  },
+  {
+    "id": "azure-service-static-web-apps",
+    "label": "Azure Static Web Apps",
+    "category": "Compute",
+    "hints": [
+      "static-web-apps",
+      "StaticWebApps"
+    ],
+    "iconId": "azure-pack-01007"
+  },
+  {
+    "id": "azure-service-vm-image-builder",
+    "label": "Azure VM Image Builder",
+    "category": "Compute",
+    "hints": [
+      "vm-image-builder",
+      "Images"
+    ]
+  },
+  {
+    "id": "azure-service-vmware-solution",
+    "label": "Azure VMware Solution",
+    "category": "Compute",
+    "hints": [
+      "vmware-solution",
+      "AVS"
+    ]
+  },
+  {
+    "id": "azure-service-vm-scale-sets",
+    "label": "Azure Virtual Machine Scale Sets",
+    "category": "Compute",
+    "hints": [
+      "vm-scale-sets",
+      "VirtualMachineScaleSets"
+    ]
+  },
+  {
+    "id": "azure-service-virtual-machines",
+    "label": "Azure Virtual Machines",
+    "category": "Compute",
+    "hints": [
+      "virtual-machines",
+      "VirtualMachines"
+    ],
+    "iconId": "azure-pack-10021"
+  },
+  {
+    "id": "azure-service-container-apps",
+    "label": "Azure Container Apps",
+    "category": "Containers",
+    "hints": [
+      "container-apps",
+      "ContainerApps"
+    ]
+  },
+  {
+    "id": "azure-service-container-instances",
+    "label": "Azure Container Instances",
+    "category": "Containers",
+    "hints": [
+      "container-instances",
+      "Container-Instances"
+    ]
+  },
+  {
+    "id": "azure-service-container-registry",
+    "label": "Azure Container Registry",
+    "category": "Containers",
+    "hints": [
+      "container-registry",
+      "ContainerRegistry"
+    ],
+    "iconId": "azure-pack-10105"
+  },
+  {
+    "id": "azure-service-container-storage",
+    "label": "Azure Container Storage",
+    "category": "Containers",
+    "hints": [
+      "container-storage",
+      "mono-container-storage"
+    ]
+  },
+  {
+    "id": "azure-service-aks-fleet-manager",
+    "label": "Azure Kubernetes Fleet Manager",
+    "category": "Containers",
+    "hints": [
+      "aks-fleet-manager",
+      "mono-aks-fleet-manager"
+    ]
+  },
+  {
+    "id": "azure-service-aks",
+    "label": "Azure Kubernetes Service (AKS)",
+    "category": "Containers",
+    "hints": [
+      "aks",
+      "ContainerServiceManagedClusters"
+    ],
+    "iconId": "azure-pack-10023"
+  },
+  {
+    "id": "azure-service-aro",
+    "label": "Azure Red Hat OpenShift",
+    "category": "Containers",
+    "hints": [
+      "aro",
+      "Kubernetes-Services"
+    ]
+  },
+  {
+    "id": "azure-service-service-fabric",
+    "label": "Azure Service Fabric",
+    "category": "Containers",
+    "hints": [
+      "service-fabric",
+      "ServiceFabricClusters"
+    ]
+  },
+  {
+    "id": "azure-service-cache-for-redis",
+    "label": "Azure Cache for Redis",
+    "category": "Databases",
+    "hints": [
+      "cache-for-redis",
+      "CacheRedis"
+    ]
+  },
+  {
+    "id": "azure-service-confidential-ledger",
+    "label": "Azure Confidential Ledger",
+    "category": "Databases",
+    "hints": [
+      "confidential-ledger",
+      "Compliance"
+    ]
+  },
+  {
+    "id": "azure-service-cosmos-db",
+    "label": "Azure Cosmos DB",
+    "category": "Databases",
+    "hints": [
+      "cosmos-db",
+      "AzureCosmosDb"
+    ]
+  },
+  {
+    "id": "azure-service-data-factory",
+    "label": "Azure Data Factory",
+    "category": "Databases",
+    "hints": [
+      "data-factory",
+      "Data-Factory"
+    ],
+    "iconId": "azure-pack-10126"
+  },
+  {
+    "id": "azure-service-db-migration",
+    "label": "Azure Database Migration Service",
+    "category": "Databases",
+    "hints": [
+      "db-migration",
+      "Azure-Database-Migration-Services"
+    ]
+  },
+  {
+    "id": "azure-service-mysql-flexible",
+    "label": "Azure Database for MySQL flexible server",
+    "category": "Databases",
+    "hints": [
+      "mysql-flexible",
+      "MysqlServers"
+    ],
+    "iconId": "azure-pack-10122"
+  },
+  {
+    "id": "azure-service-postgres-flexible",
+    "label": "Azure Database for PostgreSQL flexible server",
+    "category": "Databases",
+    "hints": [
+      "postgres-flexible",
+      "PostgresqlServersFlexible"
+    ],
+    "iconId": "azure-pack-10131"
+  },
+  {
+    "id": "azure-service-documentdb",
+    "label": "Azure DocumentDB",
+    "category": "Databases",
+    "hints": [
+      "documentdb",
+      "Azure-DocumentDB"
+    ]
+  },
+  {
+    "id": "azure-service-azure-horizondb",
+    "label": "Azure HorizonDB",
+    "category": "Databases",
+    "hints": [
+      "azure-horizondb",
+      "Azure-Database-PostgreSQL-Server"
+    ]
+  },
+  {
+    "id": "azure-service-cassandra-mi",
+    "label": "Azure Managed Instance for Apache Cassandra",
+    "category": "Databases",
+    "hints": [
+      "cassandra-mi",
+      "AzureCosmosDb"
+    ],
+    "iconId": "azure-pack-02663"
+  },
+  {
+    "id": "azure-service-managed-redis",
+    "label": "Azure Managed Redis",
+    "category": "Databases",
+    "hints": [
+      "managed-redis",
+      "Azure-Managed-Redis"
+    ]
+  },
+  {
+    "id": "azure-service-sql-database",
+    "label": "Azure SQL Database",
+    "category": "Databases",
+    "hints": [
+      "sql-database",
+      "SqlDatabases"
+    ]
+  },
+  {
+    "id": "azure-service-sql-managed-instance",
+    "label": "Azure SQL Managed Instance",
+    "category": "Databases",
+    "hints": [
+      "sql-managed-instance",
+      "SQL-Managed-Instance"
+    ]
+  },
+  {
+    "id": "azure-service-table-storage",
+    "label": "Azure Table Storage",
+    "category": "Databases",
+    "hints": [
+      "table-storage",
+      "Table"
+    ]
+  },
+  {
+    "id": "azure-service-sql-server-on-vms",
+    "label": "SQL Server on Azure Virtual Machines",
+    "category": "Databases",
+    "hints": [
+      "sql-server-on-vms",
+      "Azure-SQL-VM"
+    ]
+  },
+  {
+    "id": "azure-service-azure-load-testing",
+    "label": "Azure App Testing",
+    "category": "DevOps",
+    "hints": [
+      "azure-load-testing",
+      "Load-Test"
+    ]
+  },
+  {
+    "id": "azure-service-azure-artifacts",
+    "label": "Azure Artifacts",
+    "category": "DevOps",
+    "hints": [
+      "azure-artifacts",
+      "Azure-DevOps"
+    ]
+  },
+  {
+    "id": "azure-service-azure-boards",
+    "label": "Azure Boards",
+    "category": "DevOps",
+    "hints": [
+      "azure-boards",
+      "Backlog"
+    ]
+  },
+  {
+    "id": "azure-service-azure-devops",
+    "label": "Azure DevOps",
+    "category": "DevOps",
+    "hints": [
+      "azure-devops",
+      "Azure-DevOps"
+    ]
+  },
+  {
+    "id": "azure-service-azure-devtest-labs",
+    "label": "Azure DevTest Labs",
+    "category": "DevOps",
+    "hints": [
+      "azure-devtest-labs",
+      "DevTestLabs"
+    ]
+  },
+  {
+    "id": "azure-service-azure-managed-grafana",
+    "label": "Azure Managed Grafana",
+    "category": "DevOps",
+    "hints": [
+      "azure-managed-grafana",
+      "Workbooks"
+    ]
+  },
+  {
+    "id": "azure-service-azure-monitor",
+    "label": "Azure Monitor",
+    "category": "DevOps",
+    "hints": [
+      "azure-monitor",
+      "Monitor"
+    ]
+  },
+  {
+    "id": "azure-service-azure-pipelines",
+    "label": "Azure Pipelines",
+    "category": "DevOps",
+    "hints": [
+      "azure-pipelines",
+      "Builds"
+    ]
+  },
+  {
+    "id": "azure-service-azure-repos",
+    "label": "Azure Repos",
+    "category": "DevOps",
+    "hints": [
+      "azure-repos",
+      "Branch"
+    ]
+  },
+  {
+    "id": "azure-service-azure-test-plans",
+    "label": "Azure Test Plans",
+    "category": "DevOps",
+    "hints": [
+      "azure-test-plans",
+      "Bug"
+    ]
+  },
+  {
+    "id": "azure-service-github-actions",
+    "label": "GitHub Actions for Azure",
+    "category": "DevOps",
+    "hints": [
+      "github-actions",
+      "Azure-DevOps"
+    ]
+  },
+  {
+    "id": "azure-service-api-center",
+    "label": "Azure API Center",
+    "category": "Developer Tools",
+    "hints": [
+      "api-center",
+      "mono-api-center"
+    ]
+  },
+  {
+    "id": "azure-service-app-configuration",
+    "label": "Azure App Configuration",
+    "category": "Developer Tools",
+    "hints": [
+      "app-configuration",
+      "App-Services"
+    ]
+  },
+  {
+    "id": "azure-service-deployment-environments",
+    "label": "Azure Deployment Environments",
+    "category": "Developer Tools",
+    "hints": [
+      "deployment-environments",
+      "mono-deployment-environments"
+    ]
+  },
+  {
+    "id": "azure-service-azure-sdks",
+    "label": "Azure SDKs",
+    "category": "Developer Tools",
+    "hints": [
+      "azure-sdks",
+      "Dev-Console"
+    ]
+  },
+  {
+    "id": "azure-service-dev-box",
+    "label": "Microsoft Dev Box",
+    "category": "Developer Tools",
+    "hints": [
+      "dev-box",
+      "mono-dev-box"
+    ]
+  },
+  {
+    "id": "azure-service-visual-studio",
+    "label": "Visual Studio",
+    "category": "Developer Tools",
+    "hints": [
+      "visual-studio",
+      "Code"
+    ]
+  },
+  {
+    "id": "azure-service-vs-code",
+    "label": "Visual Studio Code",
+    "category": "Developer Tools",
+    "hints": [
+      "vs-code",
+      "Code"
+    ]
+  },
+  {
+    "id": "azure-service-azure-arc",
+    "label": "Azure Arc",
+    "category": "Hybrid + Multicloud",
+    "hints": [
+      "azure-arc",
+      "ArcEnabledMachines"
+    ]
+  },
+  {
+    "id": "azure-service-azure-stack-hci",
+    "label": "Azure Local",
+    "category": "Hybrid + Multicloud",
+    "hints": [
+      "azure-stack-hci",
+      "Azure-Stack"
+    ]
+  },
+  {
+    "id": "azure-service-multicloud-interconnect",
+    "label": "Azure Multicloud Interconnect",
+    "category": "Hybrid + Multicloud",
+    "hints": [
+      "multicloud-interconnect",
+      "ExpressRoute-Circuits"
+    ]
+  },
+  {
+    "id": "azure-service-azure-stack-edge",
+    "label": "Azure Stack Edge",
+    "category": "Hybrid + Multicloud",
+    "hints": [
+      "azure-stack-edge",
+      "Azure-Stack-Edge"
+    ]
+  },
+  {
+    "id": "azure-service-azure-stack-hub",
+    "label": "Azure Stack Hub",
+    "category": "Hybrid + Multicloud",
+    "hints": [
+      "azure-stack-hub",
+      "Azure-Stack"
+    ]
+  },
+  {
+    "id": "azure-service-entra-domain-services",
+    "label": "Microsoft Entra Domain Services",
+    "category": "Identity",
+    "hints": [
+      "entra-domain-services",
+      "Azure-AD-Domain-Services"
+    ]
+  },
+  {
+    "id": "azure-service-entra-external-id",
+    "label": "Microsoft Entra External ID",
+    "category": "Identity",
+    "hints": [
+      "entra-external-id",
+      "Azure-AD-B2C"
+    ]
+  },
+  {
+    "id": "azure-service-entra-id",
+    "label": "Microsoft Entra ID",
+    "category": "Identity",
+    "hints": [
+      "entra-id",
+      "Azure-Active-Directory"
+    ]
+  },
+  {
+    "id": "azure-service-purview-info-protection",
+    "label": "Microsoft Purview Information Protection",
+    "category": "Identity",
+    "hints": [
+      "purview-info-protection",
+      "Compliance"
+    ]
+  },
+  {
+    "id": "azure-service-api-management",
+    "label": "Azure API Management",
+    "category": "Integration",
+    "hints": [
+      "api-management",
+      "ApiManagementService"
+    ],
+    "iconId": "azure-pack-10042"
+  },
+  {
+    "id": "azure-service-connector-namespace",
+    "label": "Azure Connector Namespace",
+    "category": "Integration",
+    "hints": [
+      "connector-namespace",
+      "Logic-Apps"
+    ]
+  },
+  {
+    "id": "azure-service-event-grid",
+    "label": "Azure Event Grid",
+    "category": "Integration",
+    "hints": [
+      "event-grid",
+      "EventGridTopics"
+    ]
+  },
+  {
+    "id": "azure-service-event-hubs",
+    "label": "Azure Event Hubs",
+    "category": "Integration",
+    "hints": [
+      "event-hubs",
+      "EventHubNamespaces"
+    ]
+  },
+  {
+    "id": "azure-service-azure-health-data",
+    "label": "Azure Health Data Services",
+    "category": "Integration",
+    "hints": [
+      "azure-health-data",
+      "Compliance"
+    ]
+  },
+  {
+    "id": "azure-service-logic-apps",
+    "label": "Azure Logic Apps",
+    "category": "Integration",
+    "hints": [
+      "logic-apps",
+      "LogicApp"
+    ]
+  },
+  {
+    "id": "azure-service-service-bus",
+    "label": "Azure Service Bus",
+    "category": "Integration",
+    "hints": [
+      "service-bus",
+      "ServiceBusNamespaces"
+    ]
+  },
+  {
+    "id": "azure-service-web-pubsub",
+    "label": "Azure Web PubSub",
+    "category": "Integration",
+    "hints": [
+      "web-pubsub",
+      "WebPubSub"
+    ],
+    "iconId": "azure-pack-02987"
+  },
+  {
+    "id": "azure-service-azure-digital-twins",
+    "label": "Azure Digital Twins",
+    "category": "Internet of Things",
+    "hints": [
+      "azure-digital-twins",
+      "Digital-Twins"
+    ]
+  },
+  {
+    "id": "azure-service-iot-central",
+    "label": "Azure IoT Central",
+    "category": "Internet of Things",
+    "hints": [
+      "iot-central",
+      "IoT-Central-Applications"
+    ]
+  },
+  {
+    "id": "azure-service-device-provisioning",
+    "label": "Azure IoT Device Provisioning Service",
+    "category": "Internet of Things",
+    "hints": [
+      "device-provisioning",
+      "Device-Provisioning-Services"
+    ]
+  },
+  {
+    "id": "azure-service-iot-edge",
+    "label": "Azure IoT Edge",
+    "category": "Internet of Things",
+    "hints": [
+      "iot-edge",
+      "IoT-Edge"
+    ]
+  },
+  {
+    "id": "azure-service-iot-hub",
+    "label": "Azure IoT Hub",
+    "category": "Internet of Things",
+    "hints": [
+      "iot-hub",
+      "DeviceIotHubs"
+    ]
+  },
+  {
+    "id": "azure-service-azure-iot-operations",
+    "label": "Azure IoT Operations",
+    "category": "Internet of Things",
+    "hints": [
+      "azure-iot-operations",
+      "IoT-Edge"
+    ]
+  },
+  {
+    "id": "azure-service-azure-maps",
+    "label": "Azure Maps",
+    "category": "Internet of Things",
+    "hints": [
+      "azure-maps",
+      "Azure-Maps-Accounts"
+    ]
+  },
+  {
+    "id": "azure-service-notification-hubs",
+    "label": "Azure Notification Hubs",
+    "category": "Internet of Things",
+    "hints": [
+      "notification-hubs",
+      "NotificationHubNamespaces"
+    ]
+  },
+  {
+    "id": "azure-service-azure-sphere",
+    "label": "Azure Sphere",
+    "category": "Internet of Things",
+    "hints": [
+      "azure-sphere",
+      "Azure-Sphere"
+    ]
+  },
+  {
+    "id": "azure-service-defender-iot",
+    "label": "Microsoft Defender for IoT",
+    "category": "Internet of Things",
+    "hints": [
+      "defender-iot",
+      "Azure-Sentinel"
+    ]
+  },
+  {
+    "id": "azure-service-advisor",
+    "label": "Azure Advisor",
+    "category": "Management and Governance",
+    "hints": [
+      "advisor",
+      "Advisor"
+    ]
+  },
+  {
+    "id": "azure-service-automation",
+    "label": "Azure Automation",
+    "category": "Management and Governance",
+    "hints": [
+      "automation",
+      "Automation-Accounts"
+    ]
+  },
+  {
+    "id": "azure-service-chaos-studio",
+    "label": "Azure Chaos Studio",
+    "category": "Management and Governance",
+    "hints": [
+      "chaos-studio",
+      "Workbooks"
+    ]
+  },
+  {
+    "id": "azure-service-cloud-shell",
+    "label": "Azure Cloud Shell",
+    "category": "Management and Governance",
+    "hints": [
+      "cloud-shell",
+      "Azure-Cloud-Shell"
+    ]
+  },
+  {
+    "id": "azure-service-resiliency-manager",
+    "label": "Azure Infrastructure Resiliency Manager",
+    "category": "Management and Governance",
+    "hints": [
+      "resiliency-manager",
+      "Advisor"
+    ]
+  },
+  {
+    "id": "azure-service-lighthouse",
+    "label": "Azure Lighthouse",
+    "category": "Management and Governance",
+    "hints": [
+      "lighthouse",
+      "Azure-Lighthouse"
+    ]
+  },
+  {
+    "id": "azure-service-azure-policy",
+    "label": "Azure Policy",
+    "category": "Management and Governance",
+    "hints": [
+      "azure-policy",
+      "Policy"
+    ]
+  },
+  {
+    "id": "azure-service-resource-manager",
+    "label": "Azure Resource Manager",
+    "category": "Management and Governance",
+    "hints": [
+      "resource-manager",
+      "ResourceGroup"
+    ]
+  },
+  {
+    "id": "azure-service-resource-mover",
+    "label": "Azure Resource Mover",
+    "category": "Management and Governance",
+    "hints": [
+      "resource-mover",
+      "ResourceGroup"
+    ]
+  },
+  {
+    "id": "azure-service-sre-agent",
+    "label": "Azure SRE Agent",
+    "category": "Management and Governance",
+    "hints": [
+      "sre-agent",
+      "Metrics"
+    ]
+  },
+  {
+    "id": "azure-service-service-health",
+    "label": "Azure Service Health",
+    "category": "Management and Governance",
+    "hints": [
+      "service-health",
+      "Service-Health"
+    ]
+  },
+  {
+    "id": "azure-service-site-recovery",
+    "label": "Azure Site Recovery",
+    "category": "Management and Governance",
+    "hints": [
+      "site-recovery",
+      "Recovery-Services-Vaults"
+    ]
+  },
+  {
+    "id": "azure-service-update-manager",
+    "label": "Azure Update Manager",
+    "category": "Management and Governance",
+    "hints": [
+      "update-manager",
+      "Updates"
+    ],
+    "iconId": "azure-pack-02846"
+  },
+  {
+    "id": "azure-service-bicep",
+    "label": "Bicep",
+    "category": "Management and Governance",
+    "hints": [
+      "bicep",
+      "ResourceGroup"
+    ]
+  },
+  {
+    "id": "azure-service-azure-portal",
+    "label": "Microsoft Azure Portal",
+    "category": "Management and Governance",
+    "hints": [
+      "azure-portal",
+      "Management-Portal"
+    ]
+  },
+  {
+    "id": "azure-service-cost-management",
+    "label": "Microsoft Cost Management",
+    "category": "Management and Governance",
+    "hints": [
+      "cost-management",
+      "Cost-Management"
+    ]
+  },
+  {
+    "id": "azure-service-azure-migrate",
+    "label": "Azure Migrate",
+    "category": "Migration",
+    "hints": [
+      "azure-migrate",
+      "Azure-Migrate"
+    ]
+  },
+  {
+    "id": "azure-service-azure-comms",
+    "label": "Azure Communication Services",
+    "category": "Mobile",
+    "hints": [
+      "azure-comms",
+      "Event-Hubs"
+    ]
+  },
+  {
+    "id": "azure-service-application-gateway",
+    "label": "Azure Application Gateway",
+    "category": "Networking",
+    "hints": [
+      "application-gateway",
+      "NetworkApplicationGateways"
+    ],
+    "iconId": "azure-pack-10076"
+  },
+  {
+    "id": "azure-service-dns",
+    "label": "Azure DNS",
+    "category": "Networking",
+    "hints": [
+      "dns",
+      "DNS-Zones"
+    ]
+  },
+  {
+    "id": "azure-service-dns-private-resolver",
+    "label": "Azure DNS Private Resolver",
+    "category": "Networking",
+    "hints": [
+      "dns-private-resolver",
+      "DNS-Zones"
+    ]
+  },
+  {
+    "id": "azure-service-expressroute",
+    "label": "Azure ExpressRoute",
+    "category": "Networking",
+    "hints": [
+      "expressroute",
+      "ExpressRoute-Circuits"
+    ]
+  },
+  {
+    "id": "azure-service-cdn",
+    "label": "Azure Front Door + CDN",
+    "category": "Networking",
+    "hints": [
+      "cdn",
+      "FrontDoorAndCdnProfiles"
+    ]
+  },
+  {
+    "id": "azure-service-load-balancer",
+    "label": "Azure Load Balancer",
+    "category": "Networking",
+    "hints": [
+      "load-balancer",
+      "LoadBalancers"
+    ]
+  },
+  {
+    "id": "azure-service-nat-gateway",
+    "label": "Azure NAT Gateway",
+    "category": "Networking",
+    "hints": [
+      "nat-gateway",
+      "NAT"
+    ]
+  },
+  {
+    "id": "azure-service-network-watcher",
+    "label": "Azure Network Watcher",
+    "category": "Networking",
+    "hints": [
+      "network-watcher",
+      "NetworkWatchers"
+    ]
+  },
+  {
+    "id": "azure-service-peering-service",
+    "label": "Azure Peering Service",
+    "category": "Networking",
+    "hints": [
+      "peering-service",
+      "Peering-Service"
+    ]
+  },
+  {
+    "id": "azure-service-private-link",
+    "label": "Azure Private Link",
+    "category": "Networking",
+    "hints": [
+      "private-link",
+      "Private-Link"
+    ]
+  },
+  {
+    "id": "azure-service-route-server",
+    "label": "Azure Route Server",
+    "category": "Networking",
+    "hints": [
+      "route-server",
+      "NetworkRouteTables"
+    ]
+  },
+  {
+    "id": "azure-service-traffic-manager",
+    "label": "Azure Traffic Manager",
+    "category": "Networking",
+    "hints": [
+      "traffic-manager",
+      "Traffic-Manager-Profiles"
+    ]
+  },
+  {
+    "id": "azure-service-vpn-gateway",
+    "label": "Azure VPN Gateway",
+    "category": "Networking",
+    "hints": [
+      "vpn-gateway",
+      "NetworkVirtualNetworkGateways"
+    ],
+    "iconId": "azure-pack-10063"
+  },
+  {
+    "id": "azure-service-virtual-network",
+    "label": "Azure Virtual Network",
+    "category": "Networking",
+    "hints": [
+      "virtual-network",
+      "VirtualNetworks"
+    ]
+  },
+  {
+    "id": "azure-service-vnet-manager",
+    "label": "Azure Virtual Network Manager",
+    "category": "Networking",
+    "hints": [
+      "vnet-manager",
+      "VirtualNetworks"
+    ]
+  },
+  {
+    "id": "azure-service-virtual-wan",
+    "label": "Azure Virtual WAN",
+    "category": "Networking",
+    "hints": [
+      "virtual-wan",
+      "Virtual-WANs"
+    ]
+  },
+  {
+    "id": "azure-service-azure-bastion",
+    "label": "Azure Bastion",
+    "category": "Security",
+    "hints": [
+      "azure-bastion",
+      "Private-Link"
+    ]
+  },
+  {
+    "id": "azure-service-confidential-vm",
+    "label": "Azure Confidential VMs",
+    "category": "Security",
+    "hints": [
+      "confidential-vm",
+      "mono-confidential-vm"
+    ]
+  },
+  {
+    "id": "azure-service-ddos-protection",
+    "label": "Azure DDoS Protection",
+    "category": "Security",
+    "hints": [
+      "ddos-protection",
+      "DDoS-Protection-Plans"
+    ]
+  },
+  {
+    "id": "azure-service-dedicated-hsm",
+    "label": "Azure Dedicated HSM",
+    "category": "Security",
+    "hints": [
+      "dedicated-hsm",
+      "KeyVaults"
+    ]
+  },
+  {
+    "id": "azure-service-azure-enclave",
+    "label": "Azure Enclave",
+    "category": "Security",
+    "hints": [
+      "azure-enclave",
+      "Blueprints"
+    ]
+  },
+  {
+    "id": "azure-service-azure-firewall",
+    "label": "Azure Firewall",
+    "category": "Security",
+    "hints": [
+      "azure-firewall",
+      "Firewalls"
+    ]
+  },
+  {
+    "id": "azure-service-firewall-manager",
+    "label": "Azure Firewall Manager",
+    "category": "Security",
+    "hints": [
+      "firewall-manager",
+      "Azure-Firewall-Manager"
+    ]
+  },
+  {
+    "id": "azure-service-front-door",
+    "label": "Azure Front Door",
+    "category": "Security",
+    "hints": [
+      "front-door",
+      "FrontDoorAndCdnProfiles"
+    ],
+    "iconId": "azure-pack-10073"
+  },
+  {
+    "id": "azure-service-key-vault",
+    "label": "Azure Key Vault",
+    "category": "Security",
+    "hints": [
+      "key-vault",
+      "KeyVaults"
+    ],
+    "iconId": "azure-pack-10245"
+  },
+  {
+    "id": "azure-service-payment-hsm",
+    "label": "Azure Payment HSM",
+    "category": "Security",
+    "hints": [
+      "payment-hsm",
+      "KeyVaults"
+    ]
+  },
+  {
+    "id": "azure-service-waf",
+    "label": "Azure Web Application Firewall",
+    "category": "Security",
+    "hints": [
+      "waf",
+      "Web-Application-Firewall-Policies(WAF)"
+    ]
+  },
+  {
+    "id": "azure-service-attestation",
+    "label": "Microsoft Azure Attestation",
+    "category": "Security",
+    "hints": [
+      "attestation",
+      "KeyVaults"
+    ]
+  },
+  {
+    "id": "azure-service-defender-cloud",
+    "label": "Microsoft Defender for Cloud",
+    "category": "Security",
+    "hints": [
+      "defender-cloud",
+      "Security-Center"
+    ]
+  },
+  {
+    "id": "azure-service-sentinel",
+    "label": "Microsoft Sentinel",
+    "category": "Security",
+    "hints": [
+      "sentinel",
+      "Azure-Sentinel"
+    ]
+  },
+  {
+    "id": "azure-service-archive-storage",
+    "label": "Azure Archive Storage",
+    "category": "Storage",
+    "hints": [
+      "archive-storage",
+      "StorageAccounts"
+    ]
+  },
+  {
+    "id": "azure-service-backup",
+    "label": "Azure Backup",
+    "category": "Storage",
+    "hints": [
+      "backup",
+      "Recovery-Services-Vaults"
+    ]
+  },
+  {
+    "id": "azure-service-blob-storage",
+    "label": "Azure Blob Storage",
+    "category": "Storage",
+    "hints": [
+      "blob-storage",
+      "Blob-Block"
+    ]
+  },
+  {
+    "id": "azure-service-data-box",
+    "label": "Azure Data Box",
+    "category": "Storage",
+    "hints": [
+      "data-box",
+      "Data-Box"
+    ]
+  },
+  {
+    "id": "azure-service-disk-storage",
+    "label": "Azure Disk Storage",
+    "category": "Storage",
+    "hints": [
+      "disk-storage",
+      "Disks"
+    ]
+  },
+  {
+    "id": "azure-service-elastic-san",
+    "label": "Azure Elastic SAN",
+    "category": "Storage",
+    "hints": [
+      "elastic-san",
+      "mono-elastic-san"
+    ]
+  },
+  {
+    "id": "azure-service-azure-file-sync",
+    "label": "Azure File Sync",
+    "category": "Storage",
+    "hints": [
+      "azure-file-sync",
+      "Storage-Azure-Files"
+    ]
+  },
+  {
+    "id": "azure-service-files",
+    "label": "Azure Files",
+    "category": "Storage",
+    "hints": [
+      "files",
+      "Storage-Azure-Files"
+    ]
+  },
+  {
+    "id": "azure-service-netapp-files",
+    "label": "Azure NetApp Files",
+    "category": "Storage",
+    "hints": [
+      "netapp-files",
+      "Azure-NetApp-Files"
+    ]
+  },
+  {
+    "id": "azure-service-queue-storage",
+    "label": "Azure Queue Storage",
+    "category": "Storage",
+    "hints": [
+      "queue-storage",
+      "Storage-Queue"
+    ]
+  },
+  {
+    "id": "azure-service-storage-accounts",
+    "label": "Azure Storage Accounts",
+    "category": "Storage",
+    "hints": [
+      "storage-accounts",
+      "StorageAccounts"
+    ]
+  },
+  {
+    "id": "azure-service-azure-storage-actions",
+    "label": "Azure Storage Actions",
+    "category": "Storage",
+    "hints": [
+      "azure-storage-actions",
+      "Storage-Accounts"
+    ]
+  },
+  {
+    "id": "azure-service-storage-mover",
+    "label": "Azure Storage Mover",
+    "category": "Storage",
+    "hints": [
+      "storage-mover",
+      "Azure-Migrate"
+    ]
+  },
+  {
+    "id": "azure-service-fluid-relay",
+    "label": "Azure Fluid Relay",
+    "category": "Web",
+    "hints": [
+      "fluid-relay",
+      "Relays"
+    ]
+  },
+  {
+    "id": "azure-service-signalr",
+    "label": "Azure SignalR Service",
+    "category": "Web",
+    "hints": [
+      "signalr",
+      "SignalRService"
+    ]
+  }
+]

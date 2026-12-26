@@ -7,6 +7,7 @@
 //! block never prevents the others from being imported.
 
 mod c4;
+mod c4_workspace;
 mod class;
 mod common;
 pub mod drawio;
@@ -222,6 +223,7 @@ pub fn mermaid_blocks(markdown: &str) -> Vec<MermaidBlock> {
                     | "C4Context"
                     | "C4Container"
                     | "C4Component"
+                    | "workspace"
             );
             let source = block
                 .lines
@@ -250,6 +252,9 @@ fn parse_block(lines: &[Line], start: usize) -> Parse<Outcome> {
         ));
     };
     let keyword = header.text.split_whitespace().next().unwrap_or("");
+    if keyword == "workspace" {
+        return c4_workspace::parse(&body);
+    }
     let mut outcome = match keyword {
         "flowchart" | "graph" => flowchart::parse(&body),
         "sequenceDiagram" => sequence::parse(&body),
