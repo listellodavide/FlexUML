@@ -5,6 +5,7 @@
 //! application service, then exposes the driving port as Tauri commands and
 //! hosts the embedded MCP server.
 
+mod azure_icons;
 mod commands;
 mod dto;
 mod layout_commands;
@@ -86,6 +87,8 @@ pub fn run() {
             commands::import_mermaid,
             commands::import_mermaid_file,
             commands::import_drawio_file,
+            azure_icons::import_azure_icons,
+            azure_icons::load_azure_icons,
             commands::save_document,
             commands::export_diagram,
             commands::export_diagram_bytes,

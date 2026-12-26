@@ -1,0 +1,27 @@
+workspace {
+  model {
+    customer = person "Customer"
+    psp = softwareSystem "Payment Provider"
+    shopSystem = softwareSystem "Shop System" {
+      gateway = container "Gateway" "Routes requests" "Spring Cloud Gateway"
+      shop = container "Shop" "Manages orders" "Spring WebFlux"
+      orders = container "orders topic" "Order events" "Kafka"
+      payment = container "Payment" "Takes payments" "Spring WebFlux"
+    }
+    customer -> gateway "Places order" "HTTPS"
+    gateway -> shop "Forwards to" "HTTP"
+    shop -> orders "Publishes to"
+    payment -> orders "Consumes from"
+    payment -> psp "Charges via" "HTTPS"
+  }
+  views {
+    systemContext shopSystem {
+      include *
+      autoLayout
+    }
+    container shopSystem {
+      include *
+      autoLayout lr
+    }
+  }
+}

@@ -1147,7 +1147,7 @@ function cloudServiceMarkup(el) {
   const color = safeColor(el.color) || "var(--c-border-strong)";
   return `<rect class="uml-shape" x="${r(x)}" y="${r(y)}" width="${r(w)}" height="${r(h)}" rx="8"
     fill="var(--c-surface)" stroke="${color}" stroke-width="1.5"/>`
-    + `<g transform="translate(${r(center - size / 2)} ${r(y + 8)})">${cloudIconMarkup(el.props?.icon, size)}</g>`
+    + `<g transform="translate(${r(center - size / 2)} ${r(y + 8)})">${cloudIconMarkup(el.props?.icon, size, el.props?.iconSvg)}</g>`
     + textBlock(lines, center, y + size + 27, { size: 13, weight: 600 });
 }
 

@@ -3,7 +3,8 @@
 // delegated to the backend through the bridge (Tauri commands or mock).
 
 import { applyIcons, icon, escapeHtml as esc } from "./icons.js";
-import { cloudIcon, cloudIconMarkup, loadCloudIcons, searchCloudIcons } from "./cloud-icons.js";
+import { cloudIcon, cloudIconMarkup, loadCloudIcons, setAzureIcons, searchCloudIcons } from "./cloud-icons.js";
+import { applyAzureStarter, azureStarters } from "./azure-starters.js";
 import { livePathFor } from "./live-document.js";
 import { welcomeThumb } from "./thumbs.js";
 import {
@@ -14,7 +15,7 @@ import {
   relationshipGlyph, lifelineHeaderHeight, relationshipPolyline, noteLines,
 } from "./shapes.js";
 import {
-  api, runtime, chooseOpenPath, chooseImportPath, chooseSavePath, copyToClipboard, fileNameOf,
+  api, runtime, chooseOpenPath, chooseImportPath, chooseAzureIconPack, chooseSavePath, copyToClipboard, fileNameOf,
   baseNameOf, onMcpRequest, appVersion,
 } from "./bridge.js";
 
@@ -31,12 +32,16 @@ const els = {
   recentSection: $("#recent-section"),
   recentList: $("#recent-list"),
   welcomeOpen: $("#welcome-open"),
+  welcomeOpenMenu: $("#welcome-open-menu"),
+  welcomeOpenMenuPopover: $("#welcome-open-menu-popover"),
   welcomeTheme: $("#welcome-theme"),
   welcomeProfile: $("#welcome-profile"),
   settingsProfile: $("#settings-profile"),
   btnHome: $("#btn-home"),
   btnNew: $("#btn-new"),
   btnOpen: $("#btn-open"),
+  btnOpenMenu: $("#btn-open-menu"),
+  openMenu: $("#open-menu"),
   btnImport: $("#btn-import"),
   btnSave: $("#btn-save"),
   btnExport: $("#btn-export"),
@@ -114,6 +119,10 @@ const els = {
   mcpCopyConfig: $("#mcp-copy-config"),
   mcpCopyGuide: $("#mcp-copy-guide"),
   mcpGuide: $("#mcp-guide"),
+  sidebar: $("#sidebar"),
+  inspector: $("#inspector"),
+  sidebarResizer: $("#sidebar-resizer"),
+  inspectorResizer: $("#inspector-resizer"),
 };
 
 const S = {
@@ -160,6 +169,39 @@ const SETTINGS_KEY = "flexuml.settings";
 const THEME_KEY = "flexuml.theme";
 const RECENT_KEY = "flexuml.recent";
 const MAX_RECENTS = 6;
+const PANEL_WIDTHS_KEY = "flexuml.panel-widths";
+
+function wirePanelResizers() {
+  const root = document.documentElement;
+  let widths;
+  try { widths = JSON.parse(localStorage.getItem(PANEL_WIDTHS_KEY) || "{}"); } catch (_) { widths = {}; }
+  const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+  if (Number.isFinite(widths.sidebar)) root.style.setProperty("--sidebar-w", `${clamp(widths.sidebar, 190, 520)}px`);
+  if (Number.isFinite(widths.inspector)) root.style.setProperty("--inspector-w", `${clamp(widths.inspector, 250, 560)}px`);
+  const start = (side, event) => {
+    event.preventDefault();
+    const handle = side === "sidebar" ? els.sidebarResizer : els.inspectorResizer;
+    const startX = event.clientX;
+    const startWidth = (side === "sidebar" ? els.sidebar : els.inspector).getBoundingClientRect().width;
+    handle.classList.add("is-dragging");
+    document.body.style.cursor = "col-resize";
+    const move = (e) => {
+      const delta = e.clientX - startX;
+      const width = clamp(side === "sidebar" ? startWidth + delta : startWidth - delta, side === "sidebar" ? 190 : 250, side === "sidebar" ? 520 : 560);
+      root.style.setProperty(side === "sidebar" ? "--sidebar-w" : "--inspector-w", `${Math.round(width)}px`);
+    };
+    const end = () => {
+      handle.classList.remove("is-dragging"); document.body.style.cursor = "";
+      const key = side === "sidebar" ? "sidebar" : "inspector";
+      widths[key] = parseFloat(getComputedStyle(root).getPropertyValue(side === "sidebar" ? "--sidebar-w" : "--inspector-w"));
+      localStorage.setItem(PANEL_WIDTHS_KEY, JSON.stringify(widths));
+      document.removeEventListener("pointermove", move); document.removeEventListener("pointerup", end);
+    };
+    document.addEventListener("pointermove", move); document.addEventListener("pointerup", end, { once: true });
+  };
+  els.sidebarResizer?.addEventListener("pointerdown", (e) => start("sidebar", e));
+  els.inspectorResizer?.addEventListener("pointerdown", (e) => start("inspector", e));
+}
 
 // Everything that must survive a restart lives in `settings.json` in the app
 // config folder (Tauri) and is mirrored here; the browser mock keeps it in localStorage.
@@ -1026,6 +1068,8 @@ async function openRecent(path) {
 // Palette
 // ---------------------------------------------------------------------------
 
+let cloudProvider = "";
+
 function renderPalette() {
   const spec = currentSpec();
   if (!spec) {
@@ -1044,17 +1088,66 @@ function renderPalette() {
   }).join("");
   if (spec.id === "cloud-architecture") {
     els.paletteElements.insertAdjacentHTML("beforeend", `<label class="cloud-icon-search-label" for="cloud-icon-search">Architecture icons</label>
+      <select class="select" id="cloud-icon-provider" aria-label="Cloud provider">
+        <option value="">All providers</option><option>AWS</option><option>Azure</option><option>Generic</option>
+      </select>
+      <div class="hidden" id="azure-icon-import">
+        <button class="btn btn-outline btn-small" id="azure-icon-folder">Import icon folder…</button>
+        <button class="btn btn-outline btn-small" id="azure-icon-zip">Import ZIP…</button>
+      </div>
+      <select class="select hidden" id="azure-starter" aria-label="Azure starter diagram">
+        <option value="">Open an Azure starter…</option>
+        ${Object.entries(azureStarters).map(([id, starter]) => `<option value="${id}">${esc(starter.title)}</option>`).join("")}
+      </select>
       <input class="input" type="search" id="cloud-icon-search" placeholder="Search service icons" />
       <div class="palette-grid" id="cloud-icon-results"></div>`);
     const search = els.paletteElements.querySelector("#cloud-icon-search");
+    const provider = els.paletteElements.querySelector("#cloud-icon-provider");
+    const importPack = els.paletteElements.querySelector("#azure-icon-import");
     const results = els.paletteElements.querySelector("#cloud-icon-results");
+    const starterSelect = els.paletteElements.querySelector("#azure-starter");
+    starterSelect.addEventListener("change", async () => {
+      const starter = azureStarters[starterSelect.value];
+      starterSelect.value = "";
+      if (!starter) return;
+      try {
+        const diagram = await api.newDiagram("cloud-architecture", starter.title);
+        await openImported(null, applyAzureStarter(diagram, starter));
+      } catch (error) {
+        toast(String(error), "error");
+      }
+    });
+    provider.value = cloudProvider;
     const update = () => {
-      results.innerHTML = searchCloudIcons(search.value).map((item) =>
-        `<button class="pal-item" draggable="true" data-add-kind="cloud_service" data-cloud-icon="${esc(item.id)}">
-          <span class="pi-icon">${cloudIconMarkup(item.id, 22)}</span>
+      importPack.classList.toggle("hidden", cloudProvider !== "Azure");
+      starterSelect.classList.toggle("hidden", cloudProvider !== "Azure");
+      results.innerHTML = searchCloudIcons(search.value, cloudProvider).map((item) =>
+        `<button class="pal-item" draggable="true" data-add-kind="cloud_service" data-cloud-icon="${esc(item.id)}" title="${esc(item.category)}">
+          <span class="pi-icon"><svg width="22" height="22" aria-hidden="true">${cloudIconMarkup(item.id, 22)}</svg></span>
           <span>${esc(item.label)}</span>
         </button>`).join("") || "<p>No matching icons</p>";
     };
+    provider.addEventListener("change", () => { cloudProvider = provider.value; update(); });
+    const folderButton = importPack.querySelector("#azure-icon-folder");
+    const zipButton = importPack.querySelector("#azure-icon-zip");
+    const importIcons = async (directory) => {
+      folderButton.disabled = zipButton.disabled = true;
+      try {
+        const path = await chooseAzureIconPack(directory);
+        if (!path) return;
+        const { icons, skipped } = await api.importAzureIcons(path);
+        setAzureIcons(icons);
+        update();
+        renderCanvas();
+        toast(`Imported ${icons.length} Azure icons${skipped ? ` (${skipped} skipped)` : ""}`, "success");
+      } catch (error) {
+        toast(String(error), "error");
+      } finally {
+        folderButton.disabled = zipButton.disabled = false;
+      }
+    };
+    folderButton.addEventListener("click", () => importIcons(true));
+    zipButton.addEventListener("click", () => importIcons(false));
     search.addEventListener("input", update);
     update();
   }
@@ -1240,8 +1333,17 @@ async function openFileFlow() {
   if (path) await openPath(path);
 }
 
+async function openFormatFlow() {
+  try {
+    const path = await chooseImportPath();
+    if (!path) return;
+    const report = /\.(drawio|png)$/i.test(path) ? await api.importDrawioFile(path) : await api.importMermaidFile(path);
+    if (report.diagrams?.[0]) await openImported(null, report.diagrams[0].diagram);
+  } catch (error) { toast(String(error), "error"); }
+}
+
 // ---------------------------------------------------------------------------
-// Mermaid import: pasted source or a .mmd/.md file, opened as an unsaved diagram
+// Diagram import: pasted Mermaid or a local file
 // ---------------------------------------------------------------------------
 
 function openImportModal() {
@@ -1267,9 +1369,22 @@ function openImportModal() {
     </div>`);
   const source = modal.backdrop.querySelector("#import-source");
   const results = modal.backdrop.querySelector("#import-results");
+  const importButton = modal.backdrop.querySelector("#import-run");
+  const importLabel = importButton.querySelector("span");
+  let pendingDiagram = null;
+
+  function resetReport() {
+    pendingDiagram = null;
+    importButton.disabled = false;
+    importLabel.textContent = "Import";
+    results.replaceChildren();
+    results.classList.add("hidden");
+  }
+
+  source.addEventListener("input", resetReport);
 
   const handleReport = async (report, showWarnings = false) => {
-    results.innerHTML = "";
+    resetReport();
     results.classList.remove("hidden");
     const fatal = report.issues.filter((issue) => issue.fatal);
     const warnings = report.issues.filter((issue) => !issue.fatal);
@@ -1280,9 +1395,17 @@ function openImportModal() {
       await openImported(modal, report.diagrams[0].diagram);
       return;
     }
+    if (report.diagrams.length === 1) {
+      pendingDiagram = report.diagrams[0].diagram;
+      importLabel.textContent = "Open diagram";
+    } else {
+      importButton.disabled = true;
+    }
     if (report.diagrams.length > 0) {
       const title = document.createElement("p");
-      title.textContent = "Choose the diagram to open:";
+      title.textContent = report.diagrams.length === 1
+        ? "Diagram ready to open:"
+        : "Choose the diagram to open:";
       results.appendChild(title);
       report.diagrams.forEach((item) => {
         const button = document.createElement("button");
@@ -1300,10 +1423,14 @@ function openImportModal() {
     });
   };
 
-  modal.backdrop.querySelector("#import-run").addEventListener("click", async () => {
+  importButton.addEventListener("click", async () => {
+    if (pendingDiagram) {
+      await openImported(modal, pendingDiagram);
+      return;
+    }
     const text = source.value.trim();
     if (!text) {
-      toast("Paste a Mermaid diagram first", "error");
+      toast("Choose a diagram file or paste Mermaid source.", "error");
       return;
     }
     try {
@@ -1317,6 +1444,7 @@ function openImportModal() {
     try {
       const path = await chooseImportPath();
       if (!path) return;
+      resetReport();
       const drawio = /\.(drawio|png)$/i.test(path);
       const report = drawio ? await api.importDrawioFile(path) : await api.importMermaidFile(path);
       await handleReport(report, drawio);
@@ -1339,8 +1467,8 @@ async function openImported(modal, diagram) {
   try {
     const markdown = await api.encodeMarkdown(diagram);
     loadIntoEditor({ diagram, markdown, path: null, dirty: true });
-    modal.close();
-    toast(`Imported «${diagram.title}» (unsaved)`, "success");
+    modal?.close();
+    toast(`Opened «${diagram.title}» (unsaved)`, "success");
   } catch (error) {
     toast(String(error), "error");
   }
@@ -1861,7 +1989,9 @@ async function addElement(kind, drop = null, { bypassGuard = false, iconId = nul
     id, kind, name: selectedIcon?.label || es.defaultName || (kind === "cloud_label" ? "Label" : kind === "cloud_service" ? "Service" : ""),
     x: Math.round(x), y: Math.round(y),
     width: es.width, height: es.height,
-    stereotype: null, attributes: [], methods: [], color: null, parent, locked: false, props: selectedIcon ? { icon: selectedIcon.id } : {},
+    stereotype: null, attributes: [], methods: [], color: null, parent, locked: false, props: selectedIcon
+      ? { icon: selectedIcon.id, ...(selectedIcon.svg ? { iconSvg: selectedIcon.svg } : {}) }
+      : {},
   };
   S.diagram.elements.push(el);
   S.selection = { type: "element", id };
@@ -3895,6 +4025,7 @@ function onTitleInput() {
 }
 
 function wireEvents() {
+  wirePanelResizers();
   // Welcome
   els.welcomeGrid.addEventListener("click", (event) => {
     const newBtn = event.target.closest("[data-new-kind]");
@@ -3911,6 +4042,20 @@ function wireEvents() {
     if (chip) openRecent(chip.dataset.recentPath);
   });
   els.welcomeOpen.addEventListener("click", () => openFileFlow());
+  els.welcomeOpen.addEventListener("contextmenu", (event) => {
+    event.preventDefault();
+    els.welcomeOpenMenuPopover.classList.remove("hidden");
+    els.welcomeOpenMenu.setAttribute("aria-expanded", "true");
+  });
+  els.welcomeOpenMenu.addEventListener("click", () => {
+    const hidden = els.welcomeOpenMenuPopover.classList.toggle("hidden");
+    els.welcomeOpenMenu.setAttribute("aria-expanded", String(!hidden));
+  });
+  els.welcomeOpenMenuPopover.addEventListener("click", () => {
+    els.welcomeOpenMenuPopover.classList.add("hidden");
+    els.welcomeOpenMenu.setAttribute("aria-expanded", "false");
+    openFormatFlow();
+  });
   els.welcomeTheme.addEventListener("click", () => toggleTheme());
   els.welcomeProfile.addEventListener("click", () => openProfileModal());
   els.settingsProfile.addEventListener("click", () => openProfileModal());
@@ -3923,6 +4068,20 @@ function wireEvents() {
   els.btnHome.addEventListener("click", () => goHome());
   els.btnNew.addEventListener("click", () => openNewModal());
   els.btnOpen.addEventListener("click", () => openFileFlow());
+  els.btnOpen.addEventListener("contextmenu", (event) => {
+    event.preventDefault();
+    els.openMenu.classList.remove("hidden");
+    els.btnOpenMenu.setAttribute("aria-expanded", "true");
+  });
+  els.btnOpenMenu.addEventListener("click", () => {
+    const hidden = els.openMenu.classList.toggle("hidden");
+    els.btnOpenMenu.setAttribute("aria-expanded", String(!hidden));
+  });
+  els.openMenu.addEventListener("click", () => {
+    els.openMenu.classList.add("hidden");
+    els.btnOpenMenu.setAttribute("aria-expanded", "false");
+    openFormatFlow();
+  });
   els.btnImport.addEventListener("click", () => openImportModal());
   els.btnSave.addEventListener("click", () => saveFileFlow(false));
   els.btnExport.addEventListener("click", () => openExportModal());
@@ -4089,7 +4248,7 @@ async function boot() {
 
   try {
     const catalog = await api.getCatalog();
-    await loadCloudIcons().catch((error) => toast(String(error), "error"));
+    await loadCloudIcons(api.loadAzureIcons).catch((error) => toast(String(error), "error"));
     S.catalog = catalog;
     for (const spec of catalog.diagrams || []) {
       S.kindMap[spec.id] = spec;

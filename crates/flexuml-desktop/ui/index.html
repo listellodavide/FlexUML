@@ -21,7 +21,14 @@
           <span id="app-version" class="pill" hidden></span>
         </div>
         <div class="welcome-nav-actions">
-          <button id="welcome-open" class="btn btn-outline" data-icon="folder">Open .md file</button>
+          <div class="open-menu-wrap">
+            <button id="welcome-open" class="btn btn-outline" data-icon="folder">Open .md file</button>
+            <button id="welcome-open-menu" class="btn btn-outline open-menu-toggle" aria-label="Open another diagram format" aria-expanded="false">+</button>
+            <div id="welcome-open-menu-popover" class="open-menu hidden" role="menu">
+              <button type="button">Open C4 / Structurizr file…</button>
+              <button type="button">Open Mermaid or draw.io file…</button>
+            </div>
+          </div>
           <button id="welcome-profile" class="icon-btn" data-icon="sliders" title="Profile and preferences"></button>
           <button id="welcome-theme" class="icon-btn" data-icon="sun" title="Toggle theme"></button>
         </div>
@@ -107,7 +114,14 @@
         </div>
         <div class="topbar-actions">
           <button id="btn-new" class="btn btn-ghost" data-icon="plus">New</button>
-          <button id="btn-open" class="btn btn-ghost" data-icon="folder">Open</button>
+          <div class="open-menu-wrap">
+            <button id="btn-open" class="btn btn-ghost" data-icon="folder">Open</button>
+            <button id="btn-open-menu" class="btn btn-ghost open-menu-toggle" aria-label="Open another diagram format" aria-expanded="false">+</button>
+            <div id="open-menu" class="open-menu hidden" role="menu">
+              <button type="button" data-open-format="c4">Open C4 / Structurizr file…</button>
+              <button type="button" data-open-format="diagram">Open Mermaid or draw.io file…</button>
+            </div>
+          </div>
           <button id="btn-import" class="btn btn-ghost" data-icon="code" title="Import Mermaid or draw.io diagrams">Import diagram…</button>
           <button id="btn-save" class="btn btn-primary" data-icon="save">Save</button>
           <button id="btn-export" class="btn btn-ghost" data-icon="share">Export</button>
@@ -154,6 +168,7 @@
             (you can also drag from the connection points). Hold Alt while dragging to bypass the guardrails.
           </div>
         </aside>
+        <div class="panel-resizer panel-resizer-left" id="sidebar-resizer" role="separator" aria-label="Resize elements panel" aria-orientation="vertical" tabindex="0"></div>
 
         <main class="canvas-area">
           <div class="canvas-wrap" id="canvas-wrap">
@@ -263,6 +278,7 @@
             </div>
           </div>
         </main>
+        <div class="panel-resizer panel-resizer-right" id="inspector-resizer" role="separator" aria-label="Resize properties panel" aria-orientation="vertical" tabindex="0"></div>
 
         <aside class="inspector" id="inspector">
           <div class="tabs" role="tablist">

@@ -18,3 +18,11 @@ The CLI supports the same import. Use `--out-dir` for files with multiple pages.
 flexuml import architecture.drawio.png -o architecture.flexuml.md
 flexuml export architecture.flexuml.md --format svg -o architecture.svg
 ```
+
+## Azure icon library
+
+Choose **Azure** in the **Cloud provider** selector. The service catalog can be searched by product name or category. To add official artwork, download Microsoft's [Azure Architecture Icons ZIP](https://learn.microsoft.com/azure/architecture/icons/), then choose **Import ZIP…** for the archive or **Import icon folder…** for the extracted folder. FlexUML scans its subfolders and builds the icon library from the SVG filenames and category folders. FlexUML stores the library locally for future sessions.
+
+Services without matching artwork have a generic glyph. All usable SVGs in the ZIP are also searchable by their filename-derived names and categories. When you place an imported icon, its artwork is saved with the service card so the diagram can be opened or exported on another machine.
+
+Use **Open an Azure starter…** for an editable event processing, web application, or hub-and-spoke network example. Importing the icon pack first lets the starters pick up matching artwork.

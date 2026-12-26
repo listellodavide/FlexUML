@@ -171,7 +171,7 @@ impl ImportFormat {
     /// Chooses the format from a file name, or `None` when the extension is unknown.
     pub fn from_path(path: &str) -> Option<Self> {
         let lower = path.trim().to_ascii_lowercase();
-        if lower.ends_with(".mmd") || lower.ends_with(".mermaid") {
+        if lower.ends_with(".mmd") || lower.ends_with(".mermaid") || [".c4", ".c4ar", ".c4cx", ".c4ct", ".c4cp", ".c4cd"].iter().any(|ext| lower.ends_with(ext)) {
             Some(ImportFormat::Mermaid)
         } else if lower.ends_with(".md") || lower.ends_with(".markdown") {
             Some(ImportFormat::MermaidMarkdown)
